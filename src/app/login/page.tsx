@@ -9,6 +9,20 @@ import { signInWithGoogle, signOutAction } from './actions';
 export const metadata: Metadata = { title: 'Sign in', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
+/** Small stroke icons for the three perks — drawn, not typed glyphs. */
+function PerkIcon({ name }: { name: 'points' | 'repeat' | 'devices' }) {
+  const d = {
+    points: 'M12 3a9 9 0 1 0 9 9M12 7v5l3 2',
+    repeat: 'M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4',
+    devices: 'M3 6h13v10H3zM7 20h5M18 9h3v11h-3z',
+  }[name];
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  );
+}
+
 /** Auth.js redirects here with `?error=<code>`; the guest gets a sentence, not a code. */
 const ERRORS: Record<string, string> = {
   AccessDenied: 'That Google account could not be used — it needs a verified email address.',
@@ -57,22 +71,23 @@ export default async function LoginPage({
 
       <section className="auth__story">
         <div data-auth-in style={{ '--d': 0 } as React.CSSProperties}>
-          <Logo size={72} layout="stacked" tagline animate />
+          <Logo size={44} animate className="logo--lg" />
         </div>
-        <p className="eyebrow" data-auth-in style={{ '--d': 1, marginBottom: 0 } as React.CSSProperties}>
-          {signedIn ? 'Signed in' : 'Your Halo'}
-        </p>
         <h1 data-auth-in style={{ '--d': 1 } as React.CSSProperties}>
           {signedIn ? 'Good to see you again.' : 'Every cup, remembered.'}
         </h1>
         <ul className="auth__perks">
-          {[
-            ['◎', 'Points on every order', 'One point per ₹10 — the Halo fills through four tiers.'],
-            ['↻', 'Standing beans', 'Weekly, fortnightly or monthly. Skip or pause any time.'],
-            ['⌖', 'Orders on every device', 'Track, cancel and reorder wherever you sign in.'],
-          ].map(([glyph, title, detail], i) => (
+          {(
+            [
+              ['points', 'Points on every order', 'One point per ₹10 — the Halo fills through four tiers.'],
+              ['repeat', 'Standing beans', 'Weekly, fortnightly or monthly. Skip or pause any time.'],
+              ['devices', 'Orders on every device', 'Track, cancel and reorder wherever you sign in.'],
+            ] as const
+          ).map(([icon, title, detail], i) => (
             <li key={title} data-auth-in style={{ '--d': 2 + i } as React.CSSProperties}>
-              <span aria-hidden="true">{glyph}</span>
+              <span aria-hidden="true">
+                <PerkIcon name={icon} />
+              </span>
               <span>
                 {title}
                 <small>{detail}</small>

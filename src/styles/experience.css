@@ -21,9 +21,7 @@
 .roast-stage {
   position: relative;
   height: 320vh; /* three screens of scroll drive one roast */
-  background:
-    radial-gradient(70% 55% at 50% 45%, rgb(123 59 44 / 0.28), transparent 70%),
-    var(--roast-950);
+  background: var(--bg);
 }
 .roast-stage__sticky {
   position: sticky;
@@ -45,7 +43,7 @@
   inset: -20%;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(40% 40% at 62% 50%, rgb(216 166 87 / 0.18), transparent 70%);
+  background: radial-gradient(40% 40% at 62% 50%, rgb(226 90 75 / 0.18), transparent 70%);
   opacity: 0.35;
   transition:
     opacity 1.2s var(--ease-aura),
@@ -75,7 +73,7 @@
   position: absolute;
   inset: -20% -30% -20% -40%;
   z-index: -1;
-  background: radial-gradient(60% 60% at 30% 50%, rgb(18 13 10 / 0.85), transparent 75%);
+  background: radial-gradient(60% 60% at 30% 50%, rgb(15 29 23 / 0.85), transparent 75%);
 }
 .roast-stage__copy h2 {
   font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem);
@@ -92,15 +90,14 @@
   font-size: clamp(3rem, 1.6rem + 4.2vw, 5.6rem);
   line-height: 0.85;
   font-variant-numeric: tabular-nums;
-  color: var(--aura-300);
-  text-shadow: 0 0 40px rgb(216 166 87 / 0.35);
+  color: var(--accent-hi);
   min-width: 3.2ch;
 }
 .roast-stage__temp sup {
   font-size: 0.32em;
   vertical-align: top;
   margin-left: 4px;
-  color: var(--aura-500);
+  color: var(--accent);
 }
 .roast-stage__stage {
   display: grid;
@@ -116,9 +113,9 @@
   }
 }
 .roast-stage__step {
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  color: var(--smoke-400);
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
 }
 .roast-stage__stage strong {
   font-family: var(--font-display), serif;
@@ -133,7 +130,7 @@
   position: relative;
   height: 2px;
   margin-block: var(--space-3) var(--space-6);
-  background: rgb(242 206 147 / 0.12);
+  background: rgb(232 226 207 / 0.12);
   border-radius: 2px;
 }
 .roast-stage__bar {
@@ -142,7 +139,7 @@
   transform-origin: left;
   transform: scaleX(0);
   background: linear-gradient(90deg, #7f9a5a, #c79558 45%, #8f5a33 70%, #2e1a10);
-  box-shadow: 0 0 12px rgb(216 166 87 / 0.5);
+  box-shadow: 0 0 12px rgb(226 90 75 / 0.5);
 }
 .roast-stage__tick {
   position: absolute;
@@ -151,14 +148,14 @@
   height: 7px;
   margin: -3.5px 0 0 -3.5px;
   border-radius: 50%;
-  background: var(--roast-700);
-  border: 1px solid rgb(242 206 147 / 0.3);
+  background: var(--surface-2);
+  border: 1px solid rgb(232 226 207 / 0.3);
   transition:
     background var(--dur-md) var(--ease-aura),
     transform var(--dur-md) var(--ease-bloom);
 }
 .roast-stage__tick[data-done='true'] {
-  background: var(--aura-500);
+  background: var(--accent);
   transform: scale(1.3);
 }
 .roast-stage__tick em {
@@ -167,12 +164,10 @@
   left: 50%;
   transform: translateX(-50%);
   font-style: normal;
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
   white-space: nowrap;
-  color: var(--aura-300);
+  color: var(--accent-hi);
   /* Only the current stage is labelled — six labels in a 400px track
      collide, and the stage name is already set large above. */
   opacity: 0;
@@ -180,6 +175,7 @@
   transition:
     opacity var(--dur-md) var(--ease-aura),
     transform var(--dur-md) var(--ease-aura);
+  font-weight: 500;
 }
 .roast-stage__tick[data-current='true'] em {
   opacity: 1;
@@ -228,33 +224,33 @@
 }
 .auth__backdrop {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto 0;
+  height: 56svh;
   z-index: -1;
-  background:
-    radial-gradient(50% 60% at 70% 40%, rgb(123 59 44 / 0.35), transparent 70%),
-    radial-gradient(40% 50% at 20% 80%, rgb(216 166 87 / 0.12), transparent 70%),
-    var(--roast-950);
+  overflow: hidden;
+  background: var(--bg-2);
+}
+.auth__backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .auth__backdrop::after {
-  /* Two soft pools of shade — behind the story and behind the card — so
-     the text reads while the beans stay visible everywhere else. */
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(38% 55% at 24% 52%, rgb(18 13 10 / 0.78), transparent 72%),
-    radial-gradient(30% 50% at 78% 50%, rgb(18 13 10 / 0.6), transparent 70%);
+  background: linear-gradient(180deg, rgb(15 29 23 / 0.35) 0%, rgb(15 29 23 / 0.55) 50%, var(--bg) 100%);
 }
-/* The beans frame the content instead of crossing it: the canvas fades out
-   where the headline sits, and thins under the card. */
-.auth__backdrop .bean-canvas {
-  -webkit-mask-image: radial-gradient(34% 46% at 24% 52%, transparent 35%, #000 100%);
-  mask-image: radial-gradient(34% 46% at 24% 52%, transparent 35%, #000 100%);
-}
-@media (max-width: 959px) {
-  .auth__backdrop .bean-canvas {
-    -webkit-mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.25) 30%, rgb(0 0 0 / 0.25) 70%, #000);
-    mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.25) 30%, rgb(0 0 0 / 0.25) 70%, #000);
+@media (min-width: 960px) {
+  .auth__backdrop {
+    inset: 0 auto 0 0;
+    width: 56%;
+    height: auto;
+  }
+  .auth__backdrop::after {
+    background:
+      linear-gradient(90deg, transparent 55%, var(--bg) 100%),
+      linear-gradient(0deg, rgb(15 29 23 / 0.92) 0%, rgb(15 29 23 / 0.25) 55%, rgb(15 29 23 / 0.4) 100%);
   }
 }
 .auth__story {
@@ -280,7 +276,7 @@
   align-items: start;
   gap: var(--space-3);
   font-size: var(--text-sm);
-  color: var(--mist-100);
+  color: var(--ink);
 }
 .auth__perks li span:first-child {
   width: 28px;
@@ -288,13 +284,12 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid rgb(216 166 87 / 0.4);
-  color: var(--aura-500);
-  font-size: 12px;
+  background: rgb(232 226 207 / 0.1);
+  color: var(--ink);
 }
 .auth__perks small {
   display: block;
-  color: var(--smoke-400);
+  color: var(--muted);
   font-size: var(--text-xs);
 }
 
@@ -307,38 +302,10 @@
   gap: var(--space-5);
   padding: var(--space-7) var(--space-6);
   border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, rgb(49 37 29 / 0.78), rgb(26 19 16 / 0.86));
-  border: 1px solid rgb(242 206 147 / 0.14);
-  box-shadow:
-    var(--edge-hi),
-    0 40px 80px -30px rgb(0 0 0 / 0.85),
-    0 0 0 1px rgb(0 0 0 / 0.3);
-  backdrop-filter: blur(18px) saturate(1.2);
+  background: var(--surface);
+  border: var(--hairline);
+  box-shadow: var(--lift-strong);
   text-align: center;
-}
-.auth-card::before {
-  /* A slow sweep of light around the card's edge. */
-  content: '';
-  position: absolute;
-  inset: -1px;
-  z-index: -1;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(from var(--auth-angle, 0deg), transparent 0 70%, rgb(216 166 87 / 0.7) 85%, transparent 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: auth-orbit 6s linear infinite;
-}
-@property --auth-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-@keyframes auth-orbit {
-  to {
-    --auth-angle: 360deg;
-  }
 }
 .auth-card h2 {
   font-size: var(--text-2xl);
@@ -351,7 +318,7 @@
   grid-template-columns: 1fr 1fr;
   padding: 4px;
   border-radius: var(--radius-full);
-  background: rgb(18 13 10 / 0.6);
+  background: rgb(15 29 23 / 0.6);
   border: var(--hairline);
 }
 .auth-tabs button {
@@ -360,7 +327,7 @@
   min-height: 38px;
   border: 0;
   background: none;
-  color: var(--smoke-400);
+  color: var(--muted);
   font-size: var(--text-sm);
   font-weight: 550;
   border-radius: var(--radius-full);
@@ -368,7 +335,7 @@
   transition: color var(--dur-sm) var(--ease-aura);
 }
 .auth-tabs button[aria-selected='true'] {
-  color: var(--roast-950);
+  color: var(--bg);
 }
 .auth-tabs__pill {
   position: absolute;
@@ -377,9 +344,8 @@
   left: 4px;
   width: calc(50% - 4px);
   border-radius: var(--radius-full);
-  background: var(--aura-500);
-  box-shadow: var(--glow-aura);
-  transition: transform var(--dur-md) var(--ease-bloom);
+  background: var(--ink);
+  transition: transform var(--dur-md) var(--ease-aura);
 }
 .auth-tabs[data-tab='signup'] .auth-tabs__pill {
   transform: translateX(100%);
@@ -393,9 +359,9 @@
   gap: var(--space-3);
   white-space: nowrap;
   padding-inline: var(--space-4);
-  background: var(--mist-100);
-  color: var(--roast-950);
-  border-color: var(--mist-100);
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
   font-weight: 650;
 }
 .auth-card__google:hover:not(:disabled) {
@@ -407,26 +373,24 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--smoke-400);
+  font-size: var(--text-xs);
+  color: var(--muted);
 }
 .auth-card__divider::before,
 .auth-card__divider::after {
   content: '';
   flex: 1;
   height: 1px;
-  background: rgb(242 206 147 / 0.12);
+  background: rgb(232 226 207 / 0.12);
 }
 .auth-card__fine {
-  font-size: 11px;
-  color: var(--smoke-400);
+  font-size: 12px;
+  color: var(--muted);
   line-height: 1.5;
+  font-weight: 500;
 }
 .auth-card__fine strong {
-  color: var(--mist-100);
+  color: var(--ink);
   font-weight: 500;
 }
 
@@ -438,15 +402,21 @@
 @keyframes auth-in {
   from {
     opacity: 0;
-    transform: translateY(26px);
-    filter: blur(8px);
+    transform: translateY(16px);
   }
 }
 
 @media (min-width: 960px) {
   .auth {
     grid-template-columns: 1.1fr 0.9fr;
-    padding-inline: max(var(--gutter), calc((100vw - 1200px) / 2));
+    align-items: end;
+    padding-inline: max(var(--gutter), calc((100vw - 1280px) / 2));
+  }
+  .auth__story {
+    padding-bottom: var(--space-4);
+  }
+  .auth-card {
+    align-self: center;
   }
   .auth-card {
     justify-self: end;
@@ -461,15 +431,8 @@
   }
 }
 @media (max-width: 959px) {
-  .auth__story {
-    text-align: center;
-    justify-self: center;
-  }
-  .auth__perks {
-    text-align: left;
-  }
-  .auth__backdrop::after {
-    background: radial-gradient(80% 60% at 50% 45%, rgb(18 13 10 / 0.72), rgb(18 13 10 / 0.35));
+  .auth {
+    padding-top: calc(var(--header-h) + var(--announce-h) + 22svh);
   }
 }
 
@@ -548,14 +511,15 @@
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-full);
-  border: 1px solid rgb(216 166 87 / 0.35);
-  background: rgb(216 166 87 / 0.08);
-  color: var(--aura-300);
+  border: 1px solid rgb(226 90 75 / 0.35);
+  background: rgb(226 90 75 / 0.08);
+  color: var(--accent-hi);
   font-size: var(--text-xs);
   animation: stage-swap var(--dur-md) var(--ease-aura) both;
 }
 .auth-card__reason span {
-  font-size: 10px;
+  font-size: 12px;
+  font-weight: 500;
 }
 .auth-gate {
   display: grid;

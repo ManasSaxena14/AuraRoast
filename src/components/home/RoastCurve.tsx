@@ -41,17 +41,17 @@ export function RoastCurve() {
         <svg viewBox="0 0 700 260" role="img" aria-label="A roast profile: bean temperature rising from charge through drying and first crack to the drop at nine minutes forty.">
           <defs>
             <linearGradient id="roastFade" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="var(--terra-600)" />
-              <stop offset="55%" stopColor="var(--aura-500)" />
-              <stop offset="100%" stopColor="var(--aura-300)" />
+              <stop offset="0%" stopColor="var(--danger)" />
+              <stop offset="55%" stopColor="var(--accent)" />
+              <stop offset="100%" stopColor="var(--accent-hi)" />
             </linearGradient>
           </defs>
 
           {/* Grid — static, quiet, no animation. */}
           {[60, 110, 160, 210].map((y) => (
-            <line key={y} x1="40" y1={y} x2="680" y2={y} stroke="var(--aura-300)" strokeWidth="0.5" opacity="0.1" />
+            <line key={y} x1="40" y1={y} x2="680" y2={y} stroke="var(--accent-hi)" strokeWidth="0.5" opacity="0.1" />
           ))}
-          <line x1="40" y1="238" x2="680" y2="238" stroke="var(--aura-300)" strokeWidth="0.6" opacity="0.22" />
+          <line x1="40" y1="238" x2="680" y2="238" stroke="var(--accent-hi)" strokeWidth="0.6" opacity="0.22" />
 
           {/* The curve itself. */}
           <path
@@ -67,8 +67,8 @@ export function RoastCurve() {
             const on = i < lit;
             return (
               <g key={m.label} opacity={on ? 1 : 0.28} style={{ transition: 'opacity var(--dur-md) var(--ease-aura)' }}>
-                <line x1={m.x} y1={m.y} x2={m.x} y2="238" stroke="var(--aura-500)" strokeWidth="0.6" opacity="0.4" />
-                <circle cx={m.x} cy={m.y} r={on ? 4.5 : 3} fill={on ? 'var(--aura-500)' : 'var(--roast-700)'} stroke="var(--aura-500)" strokeWidth="1.2" />
+                <line x1={m.x} y1={m.y} x2={m.x} y2="238" stroke="var(--accent)" strokeWidth="0.6" opacity="0.4" />
+                <circle cx={m.x} cy={m.y} r={on ? 4.5 : 3} fill={on ? 'var(--accent)' : 'var(--surface-2)'} stroke="var(--accent)" strokeWidth="1.2" />
                 <text x={m.x} y={m.y - 14} textAnchor="middle" className="roast__label">{m.label}</text>
               </g>
             );

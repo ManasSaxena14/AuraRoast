@@ -68,7 +68,7 @@ export function GuestAccount({ authEnabled }: { authEnabled: boolean }) {
                   <strong className="mono">{o.orderNumber}</strong>
                   <span className="mono">{formatMoney(o.total)}</span>
                 </div>
-                <p className="mono muted" style={{ fontSize: 11 }}>
+                <p className="mono muted" style={{ fontSize: 12 }}>
                   {new Date(o.placedAt).toLocaleString('en-IN', {
                     timeZone: 'Asia/Kolkata',
                     dateStyle: 'medium',
@@ -80,7 +80,7 @@ export function GuestAccount({ authEnabled }: { authEnabled: boolean }) {
             ))}
           </Reveal>
         )}
-        <p className="muted" style={{ fontSize: 11 }}>
+        <p className="muted" style={{ fontSize: 12 }}>
           Lost an order number? <Link href="/track" className="link-inline">Find it by email or phone</Link>.
         </p>
       </section>

@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/Button';
 import { Stepper } from '@/components/ui/bits';
 import { toast } from '@/components/toast/ToastProvider';
 import type { SubscriptionCadence } from '@/domain/types';
+import { Icon } from '@/components/ui/Icon';
 
 const CADENCES: { id: SubscriptionCadence; label: string }[] = [
   { id: 'weekly', label: 'Weekly' },
@@ -66,7 +67,9 @@ export function SubscribeCard({ drinkId, drinkName, slug }: { drinkId: string; d
 
       {done ? (
         <div className="row wrap" style={{ gap: 'var(--space-3)' }}>
-          <p className="mono" style={{ color: 'var(--verdant-500)' }}>✓ Subscribed</p>
+          <p className="row" style={{ color: 'var(--ok)', gap: 6, fontWeight: 600 }}>
+            <Icon name="check" size={16} /> Subscribed
+          </p>
           <Link href="/account?tab=subscriptions" className="link-arrow">
             Manage it <span aria-hidden="true">→</span>
           </Link>

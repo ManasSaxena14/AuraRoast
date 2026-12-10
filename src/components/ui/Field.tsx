@@ -1,5 +1,6 @@
 'use client';
 import { useId, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { Icon } from '@/components/ui/Icon';
 
 interface Common {
   label: string;
@@ -38,7 +39,7 @@ export function Field({
       ) : null}
       {error ? (
         <span id={`${id}-err`} className="field__error">
-          <span aria-hidden="true">⚠</span>
+          <Icon name="alert" size={14} />
           {error}
         </span>
       ) : null}
@@ -77,7 +78,7 @@ export function SelectField({
       ) : null}
       {error ? (
         <span id={`${id}-err`} className="field__error">
-          <span aria-hidden="true">⚠</span>
+          <Icon name="alert" size={14} />
           {error}
         </span>
       ) : null}
@@ -113,7 +114,7 @@ export function TextareaField({
       ) : null}
       {error ? (
         <span id={`${id}-err`} className="field__error">
-          <span aria-hidden="true">⚠</span>
+          <Icon name="alert" size={14} />
           {error}
         </span>
       ) : null}

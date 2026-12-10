@@ -27,11 +27,10 @@
    reader hears "Rooms, twelve" rather than "twelve, Rooms". */
 .loc-stats dt {
   order: 2;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--smoke-400);
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
 }
 .loc-stats dd {
   order: 1;
@@ -60,16 +59,16 @@
   gap: var(--space-3);
   padding: var(--space-4) var(--space-2);
   border-bottom: var(--hairline);
-  color: var(--mist-100);
+  color: var(--ink);
   transition: color var(--dur-sm) var(--ease-aura);
 }
 .loc-index__link:hover {
-  color: var(--aura-300);
+  color: var(--accent-hi);
 }
 .loc-index__num {
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  color: var(--aura-500);
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 500;
 }
 .loc-index__city {
   font-family: var(--font-display), Georgia, serif;
@@ -79,7 +78,7 @@
 .loc-index__count {
   margin-left: auto;
   font-size: var(--text-xs);
-  color: var(--smoke-400);
+  color: var(--muted);
 }
 
 /* ── A city chapter ──────────────────────────────────────────────────────── */
@@ -97,10 +96,9 @@
   gap: var(--space-5);
 }
 .loc-city__num {
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--aura-500);
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 500;
 }
 .loc-city__name {
   font-size: var(--text-2xl);
@@ -110,7 +108,7 @@
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-md);
   border: var(--hairline);
-  background: var(--roast-900);
+  background: var(--bg-2);
 }
 /* The parallax layer is overscanned, so a ±8% drift can never expose an edge
    inside the wipe frame. Height is stated explicitly because `.image-reveal >
@@ -133,18 +131,17 @@
   gap: 2px;
 }
 .loc-city__facts dt {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--smoke-400);
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
 }
 .loc-city__facts dd {
   margin: 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-body), sans-serif;
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
-  color: var(--aura-300);
+  color: var(--accent-hi);
 }
 
 @media (min-width: 900px) {
@@ -187,7 +184,7 @@
   position: absolute;
   inset: -1px 0 auto 0;
   height: 1px;
-  background: var(--aura-500);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform var(--dur-md) var(--ease-aura);
@@ -208,13 +205,13 @@
 }
 .loc-room__addr {
   font-size: var(--text-xs);
-  color: var(--smoke-400);
+  color: var(--muted);
   text-align: right;
   flex: 1 1 22ch;
 }
 .loc-room__blurb {
   max-width: 56ch;
-  color: var(--mist-100);
+  color: var(--ink);
 }
 .loc-hours {
   display: grid;
@@ -222,7 +219,7 @@
   gap: var(--space-1) var(--space-6);
   margin-top: var(--space-1);
   padding-left: var(--space-4);
-  border-left: 1px solid rgb(242 206 147 / 0.16);
+  border-left: 1px solid rgb(232 226 207 / 0.16);
 }
 .loc-hours > div {
   display: flex;
@@ -231,15 +228,14 @@
   gap: var(--space-3);
 }
 .loc-hours dt {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--smoke-400);
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
 }
 .loc-hours dd {
   margin: 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-body), sans-serif;
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
 }
@@ -247,12 +243,12 @@
   align-self: flex-start;
   font-size: var(--text-xs);
   letter-spacing: 0.04em;
-  color: var(--aura-500);
+  color: var(--accent);
   padding-block: var(--space-1);
   transition: color var(--dur-sm) var(--ease-aura);
 }
 .loc-room__tel:hover {
-  color: var(--aura-300);
+  color: var(--accent-hi);
 }
 
 /* ── The constants ───────────────────────────────────────────────────────── */
@@ -266,7 +262,7 @@
   flex-direction: column;
   gap: var(--space-3);
   padding-top: var(--space-4);
-  border-top: 1px solid rgb(216 166 87 / 0.38);
+  border-top: 1px solid rgb(226 90 75 / 0.38);
 }
 .loc-constant h3 {
   font-size: var(--text-lg);

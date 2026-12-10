@@ -146,14 +146,14 @@ export function PinnedSequence({ beats, eyebrow, heading }: { beats: Beat[]; eye
               ))}
               <div className="sequence__ring" aria-hidden="true">
                 <svg viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="47" fill="none" stroke="var(--aura-500)" strokeWidth="0.6" opacity="0.25" />
+                  <circle cx="50" cy="50" r="47" fill="none" stroke="var(--accent)" strokeWidth="0.6" opacity="0.25" />
                   <circle
                     ref={ringRef}
                     cx="50"
                     cy="50"
                     r="47"
                     fill="none"
-                    stroke="var(--aura-500)"
+                    stroke="var(--accent)"
                     strokeWidth="0.9"
                     strokeLinecap="round"
                     strokeDasharray={RING}

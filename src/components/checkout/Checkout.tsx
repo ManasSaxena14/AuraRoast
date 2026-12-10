@@ -25,6 +25,7 @@ import { storesByCity } from '@/data/stores';
 import { toast } from '@/components/toast/ToastProvider';
 import { haversine } from '@/lib/geo';
 import type { PricedCart, Store } from '@/domain/types';
+import { Icon } from '@/components/ui/Icon';
 
 interface PaymentSettings {
   upiId: string;
@@ -418,7 +419,7 @@ export function Checkout({ stores, payment }: { stores: Store[]; payment: Paymen
                 <optgroup key={g.slug} label={g.name}>
                   {g.stores.map((s) => (
                     <option key={s.id} value={s.id}>
-                      {s.name}{s.id === storeId && nearestLabel ? ' ★' : ''}
+                      {s.name}{s.id === storeId && nearestLabel ? ' (nearest)' : ''}
                     </option>
                   ))}
                 </optgroup>
@@ -440,8 +441,8 @@ export function Checkout({ stores, payment }: { stores: Store[]; payment: Paymen
             {nearestLabel && (
               <div className="stack-sm" style={{ marginTop: 'var(--space-2)' }}>
                 <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
-                  <span style={{ color: 'var(--aura-500)' }}>●</span> {nearestLabel}
-                  <button type="button" className="muted" style={{ marginLeft: 8, textDecoration: 'underline', fontSize: 11, background: 'none', border: 0, cursor: 'pointer', padding: 0, color: 'inherit' }} onClick={() => { setNearestLabel(null); localStorage.removeItem('aura.store'); }}>change</button>
+                  <span style={{ color: 'var(--accent)' }}>●</span> {nearestLabel}
+                  <button type="button" className="muted" style={{ marginLeft: 8, textDecoration: 'underline', fontSize: 12, background: 'none', border: 0, cursor: 'pointer', padding: 0, color: 'inherit' }} onClick={() => { setNearestLabel(null); localStorage.removeItem('aura.store'); }}>change</button>
                 </p>
               </div>
             )}
@@ -523,7 +524,7 @@ export function Checkout({ stores, payment }: { stores: Store[]; payment: Paymen
                 </span>
               </label>
             ))}
-            <p className="muted" style={{ fontSize: 11 }}>
+            <p className="muted" style={{ fontSize: 12 }}>
               {payment.note}
             </p>
           </section>
@@ -591,7 +592,7 @@ export function Checkout({ stores, payment }: { stores: Store[]; payment: Paymen
             <span className="mono">{formatMoney(totals.deliveryFee)}</span>
           </div>
           {totals.discount > 0 ? (
-            <div className="row-between" style={{ color: 'var(--verdant-500)' }}>
+            <div className="row-between" style={{ color: 'var(--ok)' }}>
               <span>Discount</span>
               <span className="mono">−{formatMoney(totals.discount)}</span>
             </div>
@@ -620,14 +621,14 @@ export function Checkout({ stores, payment }: { stores: Store[]; payment: Paymen
         <div className="row-between">
           <strong>To pay</strong>
           {/* The one piece of motion on this page. */}
-          <strong className="mono" style={{ color: 'var(--aura-500)', fontSize: 'var(--text-lg)' }}>
+          <strong className="mono" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: 'var(--text-lg)' }}>
             <NumberRoll value={totals.total} format={(n) => formatMoney(Math.round(n))} />
           </strong>
         </div>
 
         {error ? (
           <p className="field__error">
-            <span aria-hidden="true">⚠</span>
+            <Icon name="alert" size={14} />
             {error}
           </p>
         ) : null}
@@ -636,7 +637,7 @@ export function Checkout({ stores, payment }: { stores: Store[]; payment: Paymen
           {method === 'cash' ? 'Place order · pay cash' : 'Place order · pay by UPI'}
         </Button>
 
-        <p className="muted" style={{ fontSize: 11 }}>
+        <p className="muted" style={{ fontSize: 12 }}>
           {server
             ? 'This total was recomputed on the server from stored prices. It is the number that gets written.'
             : 'Checking prices with the bar…'}

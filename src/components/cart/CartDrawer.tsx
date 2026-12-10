@@ -18,6 +18,7 @@ import { suggestPairings } from '@/data/pairings';
 import { toast } from '@/components/toast/ToastProvider';
 import { loginHref, useAuthGate } from '@/components/auth/useAuthGate';
 import { useCart } from './CartProvider';
+import { Icon } from '@/components/ui/Icon';
 
 export function CartDrawer() {
   const { isOpen, close, lines, priced, setQuantity, remove, fulfillment, setFulfillment, addLine } = useCart();
@@ -99,7 +100,7 @@ export function CartDrawer() {
             </p>
           </div>
           <button className="btn btn--ghost btn--sm" onClick={startClose} aria-label="Close cart">
-            ✕
+            <Icon name="close" size={18} />
           </button>
         </header>
 
@@ -224,11 +225,11 @@ export function CartDrawer() {
             <hr className="rule" />
             <div className="row-between">
               <strong>Total</strong>
-              <strong className="mono" style={{ color: 'var(--aura-500)' }}>
+              <strong className="mono" style={{ color: 'var(--ink)', fontWeight: 600 }}>
                 {formatMoney(priced.total)}
               </strong>
             </div>
-            <p className="muted" style={{ fontSize: 11 }}>
+            <p className="muted" style={{ fontSize: 12 }}>
               Re-priced on the server before checkout. This number is a preview.
             </p>
             <Link
@@ -239,7 +240,7 @@ export function CartDrawer() {
               {gate === 'out' ? 'Sign in to check out' : 'Checkout'}
             </Link>
             {gate === 'out' ? (
-              <p className="muted" style={{ fontSize: 11, textAlign: 'center' }}>
+              <p className="muted" style={{ fontSize: 12, textAlign: 'center' }}>
                 Your cart is saved — it will be right here after you sign in.
               </p>
             ) : null}

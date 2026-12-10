@@ -198,7 +198,7 @@ export function OriginsExperience({
         </Marquee>
       </div>
 
-      <section className="section" data-skew>
+      <section className="section">
         <div className="shell shell--narrow">
           <Reveal variant="rise" className="stack">
             <p className="eyebrow">Traceability, plainly</p>

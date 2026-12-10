@@ -22,6 +22,7 @@ import { EmptyState } from '@/components/ui/bits';
 import { toast } from '@/components/toast/ToastProvider';
 import { storesByCity } from '@/data/stores';
 import type { Reservation, Store } from '@/domain/types';
+import { Icon } from '@/components/ui/Icon';
 
 interface SlotView {
   id: string;
@@ -202,7 +203,7 @@ export function Reserve({ stores }: { stores: Store[] }) {
           {isEvent && confirmed.slot?.eventTitle ? `${confirmed.slot.eventTitle}, ` : ''}
           {day} at {confirmed.slot?.slotTime}, {confirmed.store?.name}.
         </p>
-        <p className="mono" style={{ fontSize: 'var(--text-xl)', color: 'var(--aura-500)' }}>
+        <p className="mono" style={{ fontSize: 'var(--text-xl)', color: 'var(--ink)', fontWeight: 600 }}>
           {confirmed.reference}
         </p>
         <p className="muted" style={{ fontSize: 'var(--text-sm)' }}>
@@ -300,7 +301,7 @@ export function Reserve({ stores }: { stores: Store[] }) {
                 loadFailed ? (
                   <div className="stack-sm" style={{ alignItems: 'flex-start' }}>
                     <p className="field__error">
-                      <span aria-hidden="true">⚠</span>
+                      <Icon name="alert" size={14} />
                       The slots did not load. Nothing is wrong with your booking.
                     </p>
                     <Button size="sm" onClick={() => setReloadKey((k) => k + 1)}>
@@ -362,7 +363,7 @@ export function Reserve({ stores }: { stores: Store[] }) {
                   >
                     <div className="row-between">
                       <h3 style={{ fontSize: 'var(--text-base)' }}>{ev.title}</h3>
-                      <span className="mono" style={{ color: 'var(--aura-500)' }}>
+                      <span className="mono" style={{ color: 'var(--accent)' }}>
                         {formatMoney(ev.price)}
                       </span>
                     </div>
@@ -375,7 +376,7 @@ export function Reserve({ stores }: { stores: Store[] }) {
                       })}{' '}
                       at {ev.time} · {ev.store?.name}
                     </p>
-                    <p className="mono muted" style={{ fontSize: 11 }}>
+                    <p className="mono muted" style={{ fontSize: 12 }}>
                       {ev.state === 'full' ? 'Full' : `${ev.remaining} of ${ev.capacity} places left`}
                     </p>
                   </button>
@@ -418,7 +419,7 @@ export function Reserve({ stores }: { stores: Store[] }) {
 
         {error ? (
           <p className="field__error">
-            <span aria-hidden="true">⚠</span>
+            <Icon name="alert" size={14} />
             {error}
           </p>
         ) : null}
@@ -440,7 +441,7 @@ export function Reserve({ stores }: { stores: Store[] }) {
             {selected ? 'Hold the table' : 'Pick a time first'}
           </Button>
         )}
-        <p className="muted" style={{ fontSize: 11 }}>
+        <p className="muted" style={{ fontSize: 12 }}>
           Capacity is checked in a single atomic statement, so a slot cannot be double-booked. If
           someone beats you to the last seat you will be told immediately, not after.
         </p>

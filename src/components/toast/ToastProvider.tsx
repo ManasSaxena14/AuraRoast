@@ -1,5 +1,6 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { Icon } from '@/components/ui/Icon';
 
 export type ToastKind = 'default' | 'success' | 'error';
 interface ToastItem {
@@ -30,7 +31,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {items.map((t) => (
           <div key={t.id} className={`toast toast--${t.kind}`} data-leaving={t.leaving || undefined}>
             <span aria-hidden="true" className="toast__glyph">
-              {t.kind === 'error' ? '⚠' : t.kind === 'success' ? '◉' : '◌'}
+              <Icon name={t.kind === 'error' ? 'alert' : t.kind === 'success' ? 'check' : 'info'} size={18} />
             </span>
             <span>{t.message}</span>
           </div>

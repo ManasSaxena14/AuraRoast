@@ -10,7 +10,7 @@
 import { useRef } from 'react';
 import { ScrollTrigger, gsap, useGSAP } from '@/components/motion/gsap';
 
-const WORD = 'AURA ROAST';
+const WORD = 'Aura Roast';
 
 export function FooterWordmark() {
   const ref = useRef<HTMLDivElement>(null);

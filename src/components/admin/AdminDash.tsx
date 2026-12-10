@@ -166,12 +166,12 @@ export function AdminDash({
 
   const statusBadge = (status: OrderStatus | null | undefined, paymentStatus: PaymentStatus) => {
     const map: Record<string, { bg: string; color: string; label: string }> = {
-      confirmed: { bg: 'rgb(108 143 106 / 0.15)', color: 'var(--verdant-500)', label: 'confirmed' },
-      preparing: { bg: 'rgb(216 166 87 / 0.15)', color: 'var(--aura-500)', label: 'preparing' },
-      out_for_delivery: { bg: 'rgb(216 166 87 / 0.15)', color: 'var(--aura-300)', label: 'out for delivery' },
-      delivered: { bg: 'rgb(108 143 106 / 0.15)', color: 'var(--verdant-500)', label: 'delivered' },
-      cancelled: { bg: 'rgb(123 59 44 / 0.15)', color: '#e8a598', label: 'cancelled' },
-      pending_payment: { bg: 'rgb(216 166 87 / 0.15)', color: 'var(--aura-300)', label: 'pending payment' },
+      confirmed: { bg: 'rgb(127 176 142 / 0.15)', color: 'var(--ok)', label: 'confirmed' },
+      preparing: { bg: 'rgb(226 90 75 / 0.15)', color: 'var(--accent)', label: 'preparing' },
+      out_for_delivery: { bg: 'rgb(226 90 75 / 0.15)', color: 'var(--accent-hi)', label: 'out for delivery' },
+      delivered: { bg: 'rgb(127 176 142 / 0.15)', color: 'var(--ok)', label: 'delivered' },
+      cancelled: { bg: 'rgb(178 52 39 / 0.15)', color: '#F08A7C', label: 'cancelled' },
+      pending_payment: { bg: 'rgb(226 90 75 / 0.15)', color: 'var(--accent-hi)', label: 'pending payment' },
     };
     const rawKey = status === 'pending_payment' && paymentStatus === 'pending' ? 'pending_payment' : status;
     const key: string = rawKey ?? 'confirmed';
@@ -185,10 +185,9 @@ export function AdminDash({
         borderRadius: 'var(--radius-full)',
         background: s.bg,
         color: s.color,
-        fontSize: 10,
-        fontFamily: 'var(--font-mono), monospace',
-        letterSpacing: '0.1em',
-        textTransform: 'uppercase',
+        fontSize: 12,
+        fontWeight: 600,
+        textTransform: 'capitalize',
         whiteSpace: 'nowrap',
       }}>
         {s.label}
@@ -201,7 +200,7 @@ export function AdminDash({
       <header className="row-between" style={{ marginBottom: 'var(--space-6)' }}>
         <div>
           <p className="eyebrow">Back of house</p>
-          <h1 style={{ fontSize: 'var(--text-xl)' }}>Admin</h1>
+          <h1 style={{ fontSize: 'var(--text-2xl)' }}>Admin</h1>
         </div>
         <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center', flexWrap: 'wrap' }}>
           {demo ? <span className="badge badge--seasonal">demo mode</span> : null}
@@ -248,7 +247,10 @@ export function AdminDash({
         <div className="admin-tabs">
           {(['payments', 'orders', 'reservations', 'catalogue'] as Tab[]).map((t) => (
             <button key={t} className="chip" data-active={tab === t || undefined} onClick={() => setTab(t)}>
-              {t === 'payments' && pending.length > 0 ? `${t} (${pending.length})` : t}
+              {(() => {
+                const label = t.charAt(0).toUpperCase() + t.slice(1);
+                return t === 'payments' && pending.length > 0 ? `${label} (${pending.length})` : label;
+              })()}
             </button>
           ))}
         </div>
@@ -279,7 +281,7 @@ export function AdminDash({
             data-active={revenueFilter === 'today' || undefined}
             onClick={() => setRevenueFilter((f) => f === 'today' ? 'all' : 'today')}
           >
-            {revenueFilter === 'today' ? 'Today ✓' : 'All time'}
+            {revenueFilter === 'today' ? 'Today' : 'All time'}
           </button>
         </div>
       </div>
@@ -323,7 +325,7 @@ export function AdminDash({
                 ))}
               </tbody>
             </table>
-            <p className="muted" style={{ fontSize: 11, marginTop: 'var(--space-4)' }}>
+            <p className="muted" style={{ fontSize: 12, marginTop: 'var(--space-4)' }}>
               This is the only path in the entire system that can confirm a UPI order. It sets
               payment_status, status and confirmed_at, writes the delivery plan, calls OSRM once,
               and accrues loyalty — in one transaction.
@@ -382,19 +384,19 @@ export function AdminDash({
               <tbody>
                 {sorted.map((o) => (
                   <tr key={o.id}>
-                    <td className="mono" style={{ fontSize: 11 }}>{o.orderNumber}</td>
+                    <td className="mono" style={{ fontSize: 12 }}>{o.orderNumber}</td>
                     <td className="mono" style={{ whiteSpace: 'nowrap' }}>{when(o.placedAt)}</td>
                     <td>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                         <span>{o.guestName ?? '—'}</span>
-                        <span className="muted" style={{ fontSize: 11 }}>{o.guestEmail ?? '—'}</span>
+                        <span className="muted" style={{ fontSize: 12 }}>{o.guestEmail ?? '—'}</span>
                       </div>
                     </td>
                     <td>{statusBadge(stageOf(o), o.paymentStatus)}</td>
                     <td>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                        <span style={{ fontSize: 11, textTransform: 'capitalize' }}>{o.paymentMethod}</span>
-                        <span className="muted" style={{ fontSize: 10, textTransform: 'capitalize' }}>{o.paymentStatus}</span>
+                        <span style={{ fontSize: 12, textTransform: 'capitalize' }}>{o.paymentMethod}</span>
+                        <span className="muted" style={{ fontSize: 12, textTransform: 'capitalize' }}>{o.paymentStatus}</span>
                       </div>
                     </td>
                     <td className="mono" style={{ whiteSpace: 'nowrap' }}>{formatMoney(o.total)}</td>
@@ -402,7 +404,7 @@ export function AdminDash({
                 ))}
               </tbody>
             </table>
-            <p className="muted" style={{ fontSize: 11, marginTop: 'var(--space-4)' }}>
+            <p className="muted" style={{ fontSize: 12, marginTop: 'var(--space-4)' }}>
               Showing {sorted.length} of {orders.length} orders
             </p>
           </div>
@@ -435,20 +437,20 @@ export function AdminDash({
                     <td>
                       {r.store?.name}
                       {r.slot?.eventTitle ? (
-                        <span className="muted" style={{ display: 'block', fontSize: 11 }}>{r.slot.eventTitle}</span>
+                        <span className="muted" style={{ display: 'block', fontSize: 12 }}>{r.slot.eventTitle}</span>
                       ) : null}
                     </td>
                     <td>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                         <span>{r.guestName}</span>
-                        <span className="muted" style={{ fontSize: 11 }}>
+                        <span className="muted" style={{ fontSize: 12 }}>
                           {r.guestEmail}
                           {r.guestPhone ? ` · ${r.guestPhone}` : ''}
                         </span>
                       </div>
                     </td>
                     <td className="mono">{r.partySize}</td>
-                    <td>{r.status === 'booked' ? '✓ booked' : r.status}</td>
+                    <td>{r.status}</td>
                   </tr>
                 ))}
               </tbody>
@@ -489,7 +491,7 @@ export function AdminDash({
                       width: 8,
                       height: 8,
                       borderRadius: '50%',
-                      background: d.isAvailable ? 'var(--verdant-500)' : 'var(--terra-600)',
+                      background: d.isAvailable ? 'var(--ok)' : 'var(--danger)',
                     }} />
                   </td>
                 </tr>

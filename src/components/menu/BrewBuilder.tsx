@@ -224,7 +224,7 @@ export function BrewBuilder({
 
         <div className="builder-meta">
           <span>
-            <strong className="mono" style={{ color: 'var(--mist-100)' }}>
+            <strong className="mono" style={{ color: 'var(--ink)' }}>
               <NumberRoll
                 value={preview.caffeineMg * quantity}
                 format={(n) => `${Math.round(n)}mg`}
@@ -266,7 +266,7 @@ export function BrewBuilder({
           </Button>
         </div>
 
-        <p className="muted" style={{ fontSize: 11 }}>
+        <p className="muted" style={{ fontSize: 12 }}>
           {disagrees
             ? 'The bar re-priced this — the number above is the server’s, and the server wins.'
             : confirmed !== null

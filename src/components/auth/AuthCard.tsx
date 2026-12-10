@@ -9,7 +9,7 @@
  */
 import Link from 'next/link';
 import { useState } from 'react';
-import { BeanCanvas } from '@/components/three/BeanCanvas';
+import Image from '@/components/ui/SmartImage';
 
 function GoogleMark() {
   return (
@@ -22,11 +22,18 @@ function GoogleMark() {
   );
 }
 
-/** The slowly turning, already-roasted bean field behind the page. */
+/** A photograph from the bar, holding the left of the page behind the story. */
 export function AuthBackdrop() {
   return (
     <div className="auth__backdrop" aria-hidden="true">
-      <BeanCanvas count={120} roast={0.7} drift={0.55} />
+      <Image
+        src="/img/editorial-pour.webp"
+        alt=""
+        width={1400}
+        height={1600}
+        priority
+        sizes="(max-width: 959px) 100vw, 55vw"
+      />
     </div>
   );
 }
@@ -55,7 +62,6 @@ export function AuthCard({
     <div className="auth-card" data-auth-in style={{ '--d': 3 } as React.CSSProperties}>
       {reason ? (
         <p className="auth-card__reason" role="status">
-          <span aria-hidden="true">◉</span>
           {reason}
         </p>
       ) : null}
@@ -80,7 +86,6 @@ export function AuthCard({
 
         {message ? (
           <p className="field__error" role="alert" style={{ justifyContent: 'center' }}>
-            <span aria-hidden="true">⚠</span>
             {message}
           </p>
         ) : null}

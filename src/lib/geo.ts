@@ -59,7 +59,7 @@ export function interpolateAlongRoute(
   return { lat: alat + (blat - alat) * k, lng: alng + (blng - alng) * k };
 }
 
-/** The portion of the route already travelled — drawn in --aura-500. */
+/** The portion of the route already travelled — drawn in --accent. */
 export function sliceRoute(route: RouteGeometry | null, t: number): [number, number][] {
   if (!route) return [];
   const clamped = Math.min(1, Math.max(0, t));

@@ -14,6 +14,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: auto; /* Lenis owns smooth scroll (§14.2) */
+  color-scheme: dark;
+  scrollbar-color: var(--surface-3) var(--bg);
+  caret-color: var(--accent-hi);
 }
 
 html.lenis,
@@ -28,11 +31,12 @@ html.lenis body {
 }
 
 body {
-  background: var(--roast-950);
-  color: var(--mist-100);
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   font-size: var(--text-base);
   line-height: 1.6;
+  font-feature-settings: 'ss01', 'cv11';
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
@@ -70,10 +74,11 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display), Georgia, serif;
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-weight: 400; /* Gloock has one weight; hierarchy is size */
+  line-height: 1.04;
+  letter-spacing: -0.018em;
   text-wrap: balance;
+  color: var(--ink);
 }
 
 h1 {
@@ -105,15 +110,14 @@ ol {
   outline: none;
 }
 :focus-visible {
-  outline: 2px solid var(--aura-500);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
-  box-shadow: var(--glow-aura);
 }
 
 ::selection {
-  background: rgb(216 166 87 / 0.28);
-  color: var(--mist-100);
+  background: rgb(226 90 75 / 0.35);
+  color: var(--ink);
 }
 
 /* ── Utility layer ──────────────────────────────────────────────────── */
@@ -135,8 +139,8 @@ ol {
   left: var(--space-3);
   z-index: 200;
   padding: var(--space-3) var(--space-5);
-  background: var(--aura-500);
-  color: var(--roast-950);
+  background: var(--ink);
+  color: var(--bg);
   font-weight: 600;
   border-radius: var(--radius-full);
   transform: translateY(-200%);
@@ -167,40 +171,34 @@ ol {
   padding-block: 0;
 }
 
+/* A quiet label above a heading: sentence case, sage, no tracking, no rule.
+   It names what the section is, so it is allowed to be plain. */
 .eyebrow {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--text-xs);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--aura-500);
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-}
-.eyebrow::before {
-  content: '';
-  width: 28px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.6;
-  flex: none;
+  gap: var(--space-2);
 }
 
 .lede {
   font-size: var(--text-lg);
-  color: var(--smoke-400);
+  color: var(--ink-soft);
   max-width: var(--measure);
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
+/* Figures that line up: prices, times, counts, codes. Same face, tabular. */
 .mono {
-  font-family: var(--font-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 .muted {
-  color: var(--smoke-400);
+  color: var(--muted);
 }
 
 .stack {
@@ -242,7 +240,7 @@ ol {
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.03;
+  opacity: 0.022;
   transform: translateZ(0);
   contain: strict;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -252,24 +250,20 @@ ol {
 .rule {
   height: 1px;
   border: 0;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgb(242 206 147 / 0.16) 20%,
-    rgb(242 206 147 / 0.16) 80%,
-    transparent
-  );
+  background: var(--line);
 }
 
 /* An inline link that inherits the size of the text it sits in — `.link-arrow`
    is a standalone control and forces its own smaller size. */
 .link-inline {
-  color: var(--aura-500);
+  color: var(--ink);
+  text-decoration-color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
   transition: color var(--dur-sm) var(--ease-aura);
 }
 .link-inline:hover {
-  color: var(--aura-300);
+  color: var(--accent-hi);
+  text-decoration-color: currentColor;
 }

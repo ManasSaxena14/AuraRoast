@@ -14,12 +14,18 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EASE, ScrollTrigger, gsap, useGSAP } from '@/components/motion/gsap';
 import { CountUp } from '@/components/motion/CountUp';
-import { DrinkCard } from '@/components/ui/DrinkCard';
+import { DrinkRow, type OriginLabel } from '@/components/ui/DrinkCard';
 import { EmptyState } from '@/components/ui/bits';
 import { CATEGORIES } from '@/data/drinks';
 import type { Drink } from '@/domain/types';
 
-export function MenuBrowser({ drinks }: { drinks: Drink[] }) {
+export function MenuBrowser({
+  drinks,
+  origins = {},
+}: {
+  drinks: Drink[];
+  origins?: Record<string, OriginLabel>;
+}) {
   const router = useRouter();
   const params = useSearchParams();
   const category = params.get('category') ?? 'all';
@@ -191,9 +197,14 @@ export function MenuBrowser({ drinks }: { drinks: Drink[] }) {
           action={{ href: '/menu', label: 'Clear the filter' }}
         />
       ) : (
-        <div className="grid-drinks" ref={gridRef} data-skew>
+        <div className="drink-list" ref={gridRef}>
           {visible.map((d, i) => (
-            <DrinkCard key={d.id} drink={d} priority={i < 3} />
+            <DrinkRow
+              key={d.id}
+              drink={d}
+              origin={d.originId ? origins[d.originId] : undefined}
+              priority={i < 4}
+            />
           ))}
         </div>
       )}

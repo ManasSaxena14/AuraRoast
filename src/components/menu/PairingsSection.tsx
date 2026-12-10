@@ -58,7 +58,7 @@ export function PairingsSection({ drinkName, drinkSlug }: { drinkName: string; d
                   <p className="muted" style={{ fontSize: 'var(--text-xs)', lineHeight: 1.45 }}>
                     {p.description}
                   </p>
-                  <p className="muted" style={{ fontSize: 10, lineHeight: 1.4, fontStyle: 'italic' }}>
+                  <p className="muted" style={{ fontSize: 12, lineHeight: 1.4, fontStyle: 'italic' }}>
                     {p.pairingNote}
                   </p>
                   <button

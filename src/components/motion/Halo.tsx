@@ -123,19 +123,21 @@ export function Halo({
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="var(--aura-500)"
+          stroke="var(--ink)"
           strokeWidth={stroke}
-          opacity={0.12}
+          opacity={0.14}
         />
 
-        {/* Bloom — the thing that makes it "aura" and not "ring" */}
+        {/* Bloom — kept for the animation contract, but not painted: the
+            Leaf & Cherry direction has no glows. */}
         <circle
           ref={bloomRef}
+          visibility="hidden"
           cx={size / 2}
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="var(--aura-300)"
+          stroke="var(--accent-hi)"
           strokeWidth={stroke * 2.4}
           strokeLinecap="round"
           strokeDasharray={c}
@@ -152,7 +154,7 @@ export function Halo({
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="var(--aura-500)"
+          stroke="var(--accent)"
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={c}
@@ -171,8 +173,8 @@ export function Halo({
                 cx={x}
                 cy={y}
                 r={stroke * 1.8}
-                fill={q < activeQuadrant ? 'var(--aura-500)' : 'var(--roast-700)'}
-                stroke="var(--aura-500)"
+                fill={q < activeQuadrant ? 'var(--accent)' : 'var(--surface-2)'}
+                stroke="var(--accent)"
                 strokeWidth={1}
                 opacity={q < activeQuadrant ? 1 : 0.4}
               />

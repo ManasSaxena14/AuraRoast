@@ -28,7 +28,7 @@ export function BackToTop() {
       tabIndex={show ? 0 : -1}
     >
       <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" fill="none" stroke="var(--aura-500)" strokeWidth="1.2" opacity="0.5" />
+        <circle cx="20" cy="20" r="18" fill="none" stroke="var(--accent)" strokeWidth="1.2" opacity="0.5" />
         <path d="M20 26V14m0 0l-5 5m5-5l5 5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
       </svg>
     </button>

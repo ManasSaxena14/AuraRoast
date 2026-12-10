@@ -212,7 +212,7 @@ export function Account({
                   <p className="muted" style={{ fontSize: 'var(--text-sm)' }}>
                     {o.items.map((i) => `${i.quantity} × ${i.name}`).join(', ')}
                   </p>
-                  <p className="mono muted" style={{ fontSize: 11 }}>
+                  <p className="mono muted" style={{ fontSize: 12 }}>
                     {ORDER_STAGE_COPY[o.stage]?.label} ·{' '}
                     {/* Pinned to IST so the SSR'd day survives hydration. */}
                     {new Date(o.placedAt).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}
@@ -305,7 +305,7 @@ export function Account({
                 <div className="stack-sm" style={{ gap: 2, textAlign: 'center' }}>
                   <span
                     className="mono"
-                    style={{ fontSize: 'var(--text-xs)', color: 'var(--smoke-400)', letterSpacing: '0.18em' }}
+                    style={{ fontSize: 'var(--text-xs)', color: 'var(--muted)' }}
                   >
                     TIER
                   </span>
@@ -325,7 +325,7 @@ export function Account({
                 ) : (
                   <p className="muted">Top tier. The Halo is closed.</p>
                 )}
-                <p className="mono muted" style={{ fontSize: 10, marginTop: 'var(--space-3)' }}>
+                <p className="mono muted" style={{ fontSize: 12, marginTop: 'var(--space-3)' }}>
                   Tier is derived on read from lifetime_points. It is stored in no table — if the
                   two ever disagreed there would be nothing to disagree with.
                 </p>
@@ -342,7 +342,7 @@ export function Account({
                 >
                   <div className="row-between">
                     <strong>{t.tier}</strong>
-                    <span className="mono muted" style={{ fontSize: 11 }}>
+                    <span className="mono muted" style={{ fontSize: 12 }}>
                       {t.pointsThreshold}
                     </span>
                   </div>
@@ -364,7 +364,7 @@ export function Account({
             <div className="card stack-sm">
               <p className="field__label">Referral code</p>
               <div className="row-between">
-                <span className="mono" style={{ fontSize: 'var(--text-lg)', color: 'var(--aura-500)' }}>
+                <span className="mono" style={{ fontSize: 'var(--text-lg)', color: 'var(--ink)', fontWeight: 600 }}>
                   {user.referralCode}
                 </span>
                 <Button

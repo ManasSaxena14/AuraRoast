@@ -9,8 +9,8 @@
   max-width: 14ch;
 }
 .about-open__title em {
-  font-style: italic;
-  color: var(--aura-300);
+  font-style: normal;
+  display: block;
 }
 /* ── The ledger — the numbers strip, told as a list of facts rather than a
       dashboard. Two of these appear: the scale of the company at the top,
@@ -24,21 +24,20 @@
 }
 .about-ledger__value {
   font-family: var(--font-display), Georgia, serif;
-  font-size: var(--text-2xl);
-  line-height: 1;
-  color: var(--aura-300);
+  font-size: var(--text-3xl);
+  line-height: 0.95;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 .about-ledger__label {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--mist-100);
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  color: var(--ink);
   margin-top: var(--space-3);
+  font-weight: 500;
 }
 .about-ledger__detail {
-  color: var(--smoke-400);
+  color: var(--muted);
   font-size: var(--text-sm);
   margin-top: 4px;
   max-width: 26ch;
@@ -59,7 +58,7 @@
   width: 100%;
   border-radius: var(--radius-md);
   border: var(--hairline);
-  background: var(--roast-900);
+  background: var(--bg-2);
 }
 /* Every drifting photograph is taller than the frame that clips it, so the
    ±6% scroll drift never pulls an empty edge into view. Percentage `top`
@@ -74,12 +73,11 @@
   top: -8%;
 }
 .about-caption {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--smoke-400);
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  color: var(--muted);
   margin-top: var(--space-3);
+  font-weight: 500;
 }
 
 /* ── What we believe ────────────────────────────────────────────────── */
@@ -147,21 +145,19 @@
   align-items: flex-start;
 }
 .about-person__meta {
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--aura-500);
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 500;
 }
 .about-person__where {
-  color: var(--mist-100);
+  color: var(--ink);
   font-size: var(--text-sm);
   opacity: 0.8;
 }
 .about-person__harvest {
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--smoke-400);
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
 }
 @media (min-width: 900px) {
   .about-person {
@@ -212,25 +208,23 @@
   letter-spacing: -0.02em;
 }
 .about-city__count {
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--smoke-400);
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
 }
 .about-note {
   margin-top: var(--space-5);
   padding: var(--space-5);
   border: var(--hairline);
   border-radius: var(--radius-md);
-  background: var(--roast-900);
+  background: var(--bg-2);
   box-shadow: var(--edge-hi);
 }
 .about-note__where {
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--aura-500);
+  font-size: 12px;
+  color: var(--ink-soft);
   margin-bottom: var(--space-2);
+  font-weight: 500;
 }
 @media (min-width: 900px) {
   .about-rooms {
