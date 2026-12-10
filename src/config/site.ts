@@ -9,15 +9,15 @@ export const SITE = {
 export const NAV = [
   { href: '/menu', label: 'Menu' },
   { href: '/pairings', label: 'Pairings' },
-  { href: '/about', label: 'About' },
-  { href: '/locations', label: 'Locations' },
   { href: '/origins', label: 'Origins' },
+  { href: '/locations', label: 'Locations' },
   // Labels are the guest's words; hrefs must be the routes that exist. Header
   // derives aria-current from `pathname.startsWith(href)`, so every entry has
   // to be a real segment prefix.
   { href: '/reservations', label: 'Reserve' },
-  { href: '/track', label: 'Track' },
-  { href: '/checkout', label: 'Order' },
+  { href: '/about', label: 'About' },
+  { href: '/track', label: 'Track an order' },
+  // Checkout is reached from the cart, which is always in the header.
 ] as const;
 
 export const FOOTER_NAV = [

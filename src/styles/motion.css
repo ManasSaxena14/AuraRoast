@@ -22,17 +22,6 @@
     }
   }
 
-  /* The header scroll-progress Halo — no JS, no scroll listener, no rAF. */
-  .scroll-halo__progress {
-    animation: halo-fill linear both;
-    animation-timeline: scroll(root block);
-  }
-  @keyframes halo-fill {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
   /* A hairline that draws itself as its section passes through. */
   .scroll-rule {
     animation: rule-draw linear both;
@@ -129,7 +118,7 @@
 .skeleton {
   position: relative;
   overflow: hidden;
-  background: var(--roast-800);
+  background: var(--surface);
   border-radius: var(--radius-md);
 }
 .skeleton::after {
@@ -137,7 +126,7 @@
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgb(242 206 147 / 0.08), transparent);
+  background: linear-gradient(90deg, transparent, rgb(232 226 207 / 0.08), transparent);
   animation: shimmer 1.4s linear infinite;
 }
 @keyframes shimmer {
@@ -175,7 +164,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-rise,
-  .scroll-halo__progress,
   .scroll-rule {
     animation: none !important;
     opacity: 1;
@@ -238,20 +226,15 @@
   font-size: clamp(1.75rem, 4vw, 3.25rem);
   line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--mist-100);
+  color: var(--ink);
   opacity: 0.9;
 }
-.marquee__item[data-ghost] {
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(242 206 147 / 0.34);
-}
 .marquee__dot {
-  width: 9px;
-  height: 9px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--aura-500);
+  background: var(--accent);
   flex: none;
-  box-shadow: var(--glow-aura);
 }
 
 /* ── ImageReveal ──────────────────────────────────────────────────────
@@ -284,24 +267,12 @@
   will-change: transform;
 }
 
-/* ── Velocity skew targets ────────────────────────────────────────── */
-/* No `will-change` here: ScrollSkew promotes the sections itself, once, and
-   only on desktop pointers with motion allowed (§16.3). Declared statically it
-   would promote every section on phones and under reduced motion too, where
-   the skew never runs at all. */
-[data-skew] {
-  transform-origin: center center;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .marquee__track {
     transform: none !important;
   }
   .image-reveal {
     clip-path: none !important;
-  }
-  [data-skew] {
-    transform: none !important;
   }
 }
 
@@ -336,12 +307,12 @@
 @media (hover: hover) and (pointer: fine) {
   .hover-lift:hover {
     transform: translate3d(0, -3px, 0);
-    box-shadow: var(--glow-aura);
+    box-shadow: var(--lift);
   }
 }
 .hover-lift:focus-within {
   transform: translate3d(0, -3px, 0);
-  box-shadow: var(--glow-aura);
+  box-shadow: var(--lift);
 }
 /* Presses settle rather than bounce — the lift is halved, not cancelled. */
 .hover-lift:active {
@@ -387,9 +358,9 @@
    shorthand and would replace whatever transition the control already
    declares for its own hover states. An animation composes with it. */
 .focus-bloom:focus-visible {
-  outline: 2px solid var(--aura-500);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-  box-shadow: var(--glow-aura-strong);
+  box-shadow: var(--lift-strong);
   animation: focus-bloom var(--dur-sm) var(--ease-bloom);
 }
 @keyframes focus-bloom {
@@ -421,9 +392,97 @@
   }
 }
 
-/* Layers for the velocity skew, created once while the effect is running
-   (components/motion/ScrollSkew.tsx sets the flag). In CSS, not inline, so
-   hydration never sees an attribute React did not render. */
-html[data-skew-layers='on'] [data-skew] {
-  will-change: transform;
+
+/* ── Micro-motion: the details that answer a hand ─────────────────────
+   Everything here is a response to the guest: a hover, a press, an
+   arrival on a map. Nothing loops and nothing moves on its own. */
+@media (hover: hover) and (pointer: fine) {
+  .origin-tile img,
+  .pairing-card .drink-card__media img,
+  .about-belief__media img,
+  .manifesto__media img {
+    transition: transform 900ms var(--ease-aura);
+  }
+  .origin-tile:hover img,
+  .pairing-card:hover .drink-card__media img,
+  .about-belief__media:hover img,
+  .manifesto__media:hover img {
+    transform: scale(1.045);
+  }
+  .stat,
+  .card,
+  .subscribe-card {
+    transition: border-color var(--dur-md) var(--ease-aura);
+  }
+  .stat:hover,
+  .subscribe-card:hover {
+    border-color: var(--line-strong);
+  }
+  .header__link {
+    transition:
+      color var(--dur-sm) var(--ease-aura),
+      background-color var(--dur-sm) var(--ease-aura);
+  }
+}
+
+/* Presses: every small control gives under the finger. */
+.chip,
+.slot,
+.date-pill,
+.tab,
+.stepper button,
+.faq-item summary {
+  transition-property: transform, background-color, border-color, color;
+  transition-duration: var(--dur-sm);
+  transition-timing-function: var(--ease-aura);
+}
+.chip:active,
+.slot:active:not(:disabled),
+.date-pill:active,
+.tab:active,
+.stepper button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.faq-item summary:active .faq-item__icon {
+  transform: scale(0.9);
+}
+
+/* Map labels follow their pin down, a beat later. */
+.map-canvas.leaflet-container .map-pin__label {
+  animation: pin-label 480ms var(--ease-aura) both;
+  animation-delay: calc(var(--pin-delay, 0ms) + 240ms);
+}
+@keyframes pin-label {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+/* The selected chip, slot and pill settle in rather than switch. */
+.chip[aria-pressed='true'],
+.slot[aria-pressed='true'],
+.date-pill[aria-pressed='true'] {
+  animation: pick 360ms var(--ease-aura);
+}
+@keyframes pick {
+  from {
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-canvas.leaflet-container .map-pin__label,
+  .chip[aria-pressed='true'],
+  .slot[aria-pressed='true'],
+  .date-pill[aria-pressed='true'] {
+    animation: none;
+  }
+  .chip:active,
+  .slot:active,
+  .date-pill:active,
+  .tab:active,
+  .stepper button:active {
+    transform: none;
+  }
 }

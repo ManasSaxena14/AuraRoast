@@ -52,11 +52,11 @@
    crossfade rather than animated, so it costs one raster for the whole
    transition instead of a full-viewport repaint every frame. */
 ::view-transition {
-  background-color: var(--roast-950);
+  background-color: var(--bg);
   background-image: radial-gradient(
     58% 44% at 50% 47%,
-    rgb(216 166 87 / var(--vt-bloom)) 0%,
-    rgb(216 166 87 / 0) 70%
+    rgb(226 90 75 / var(--vt-bloom)) 0%,
+    rgb(226 90 75 / 0) 70%
   );
 }
 
@@ -300,7 +300,7 @@
   z-index: 400;
   display: grid;
   place-items: center;
-  background: var(--roast-950);
+  background: var(--bg);
   animation: halo-wipe-out 700ms var(--ease-aura) 620ms both;
   pointer-events: none;
 }

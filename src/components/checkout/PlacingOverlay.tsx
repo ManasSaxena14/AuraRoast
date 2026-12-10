@@ -19,6 +19,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { EASE, gsap, prefersReducedMotion, useGSAP } from '@/components/motion/gsap';
 import { Halo } from '@/components/motion/Halo';
+import { Icon } from '@/components/ui/Icon';
 
 export type PlacingStage = 'pricing' | 'claiming' | 'routing' | 'writing' | 'done' | 'failed';
 
@@ -85,7 +86,11 @@ export function PlacingOverlay({
             return (
               <div key={step.id} data-placing-step data-state={state} className="placing__step">
                 <span className="placing__tick" aria-hidden="true">
-                  {state === 'done' ? '✓' : state === 'failed' ? '⚠' : state === 'active' ? '◌' : ''}
+                  {state === 'done' ? (
+                    <Icon name="check" size={13} />
+                  ) : state === 'failed' ? (
+                    <Icon name="alert" size={13} />
+                  ) : null}
                 </span>
                 <div>
                   <strong>{step.label}</strong>

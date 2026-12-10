@@ -2,7 +2,7 @@
 /**
  * /checkout/confirmation — the ceremony (Blueprint §13.4).
  *
- * The page dims to --roast-950; the Halo draws 0° → 360° over 900ms; a check
+ * The page dims to --bg; the Halo draws 0° → 360° over 900ms; a check
  * strokes in under --ease-bloom; the receipt rises beneath it, staggered.
  * 1200ms total — the ONLY transition in the build allowed over 800ms.
  *
@@ -91,7 +91,7 @@ export function Confirmation({
               <path
                 d="M14 25l7 7 14-15"
                 fill="none"
-                stroke="var(--aura-500)"
+                stroke="var(--accent)"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -108,7 +108,7 @@ export function Confirmation({
             ? 'Cash orders confirm the moment they are placed. There is genuinely nothing to verify until the courier or the counter handles it.'
             : 'Send the transfer and we will confirm it by hand, usually within a few minutes. Nothing is charged automatically.'}
         </p>
-        <p className="mono" style={{ fontSize: 'var(--text-2xl)', color: 'var(--aura-500)' }}>
+        <p className="mono" style={{ fontSize: 'var(--text-2xl)', color: 'var(--ink)', fontWeight: 600 }}>
           {order.orderNumber}
         </p>
       </Reveal>
@@ -235,7 +235,7 @@ export function Confirmation({
             </div>
           ) : null}
           {order.discount > 0 ? (
-            <div className="receipt__row" style={{ color: 'var(--verdant-500)' }}>
+            <div className="receipt__row" style={{ color: 'var(--ok)' }}>
               <span>Discount</span>
               <span className="mono">−{formatMoney(order.discount)}</span>
             </div>
@@ -256,7 +256,7 @@ export function Confirmation({
             Order something else
           </Link>
           {!redirecting && (
-            <button type="button" className="btn btn--ghost btn--sm" onClick={cancelRedirect} style={{ color: 'var(--smoke-400)', minHeight: 36 }}>
+            <button type="button" className="btn btn--ghost btn--sm" onClick={cancelRedirect} style={{ color: 'var(--muted)', minHeight: 36 }}>
               Stay on this page
             </button>
           )}
@@ -266,10 +266,10 @@ export function Confirmation({
           const pct = `${Math.max(0, (redirectCountdown / REDIRECT_SECONDS) * 100)}%`;
           return (
           <div style={{ maxWidth: 320, marginInline: 'auto', marginTop: 'var(--space-4)', textAlign: 'center' }}>
-            <div style={{ height: 2, background: 'rgb(242 206 147 / 0.12)', borderRadius: 1, overflow: 'hidden' }}>
-              <div style={{ height: '100%', width: pct, background: 'var(--aura-500)', borderRadius: 1, transition: 'width 1s linear' }} />
+            <div style={{ height: 2, background: 'rgb(232 226 207 / 0.12)', borderRadius: 1, overflow: 'hidden' }}>
+              <div style={{ height: '100%', width: pct, background: 'var(--accent)', borderRadius: 1, transition: 'width 1s linear' }} />
             </div>
-            <p className="muted" style={{ fontSize: 10, marginTop: 6, letterSpacing: '0.08em' }}>
+            <p className="muted" style={{ fontSize: 12, marginTop: 6 }}>
               Redirecting to tracking in {redirectCountdown}s
             </p>
           </div>

@@ -176,7 +176,7 @@ export default async function AboutPage() {
       {/* ── The people. Five farms, in the order the catalogue lists them,
              with the photograph alternating side so the page reads as a
              sequence rather than a grid. ─────────────────────────────── */}
-      <section className="section" data-skew>
+      <section className="section">
         <div className="shell">
           <StoryHead
             eyebrow="The people"
@@ -276,7 +276,7 @@ export default async function AboutPage() {
       </section>
 
       {/* ── The roast ────────────────────────────────────────────────── */}
-      <section className="section" data-skew>
+      <section className="section">
         <div className="shell">
           <StoryHead
             eyebrow="The roast"

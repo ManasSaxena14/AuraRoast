@@ -24,3 +24,6 @@ Thumbs.db
 # AI agent files (auto-generated, not project code)
 CLAUDE.md
 AGENTS.md
+
+# browser QA output
+.playwright-mcp/

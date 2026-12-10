@@ -28,7 +28,7 @@ export default async function GuidesPage() {
         </Reveal>
       </header>
 
-      <Reveal variant="flip" stagger={0.07} className="grid-3" data-skew>
+      <Reveal variant="flip" stagger={0.07} className="grid-3">
         {guides.map((g) => (
           <Link
             key={g.id}
@@ -48,7 +48,7 @@ export default async function GuidesPage() {
               <p className="muted" style={{ fontSize: 'var(--text-sm)' }}>
                 {g.summary}
               </p>
-              <p className="mono muted" style={{ fontSize: 11, marginTop: 'auto', paddingTop: 'var(--space-3)' }}>
+              <p className="mono muted" style={{ fontSize: 12, marginTop: 'auto', paddingTop: 'var(--space-3)' }}>
                 {g.ratio} · {g.steps.length} steps
               </p>
             </div>

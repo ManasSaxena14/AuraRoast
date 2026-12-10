@@ -18,6 +18,7 @@ import { toast } from '@/components/toast/ToastProvider';
 import { defaultSelection } from '@/domain/brew-plan';
 import type { ChatAction } from '@/services/chat';
 import type { Drink, Modifier } from '@/domain/types';
+import { Icon } from '@/components/ui/Icon';
 
 interface Msg {
   role: 'user' | 'assistant';
@@ -177,12 +178,12 @@ export function Barista({ drinks, modifiers }: { drinks: Drink[]; modifiers: Mod
                   width: 36,
                   height: 36,
                   borderRadius: '50%',
-                  background: 'rgb(242 206 147 / 0.15)',
+                  background: 'rgb(232 226 207 / 0.15)',
                   display: 'grid',
                   placeItems: 'center',
-                  color: 'var(--aura-500)',
-                  border: '1px solid rgb(242 206 147 / 0.3)',
-                  boxShadow: '0 0 12px rgb(242 206 147 / 0.2)',
+                  color: 'var(--accent)',
+                  border: '1px solid rgb(232 226 207 / 0.3)',
+                  boxShadow: '0 0 12px rgb(232 226 207 / 0.2)',
                   flexShrink: 0,
                 }}
               >
@@ -200,7 +201,7 @@ export function Barista({ drinks, modifiers }: { drinks: Drink[]; modifiers: Mod
                   <p className="eyebrow" style={{ marginBottom: 0, color: 'var(--aura-400)', fontWeight: 600 }}>
                     AI Barista
                   </p>
-                  <span style={{ fontSize: 10, background: 'rgb(46 160 67 / 0.2)', color: '#56d364', padding: '1px 6px', borderRadius: 99, fontWeight: 600 }}>
+                  <span style={{ fontSize: 12, background: 'rgb(46 160 67 / 0.2)', color: '#56d364', padding: '1px 6px', borderRadius: 99, fontWeight: 600 }}>
                     ● Online
                   </span>
                 </div>
@@ -210,7 +211,7 @@ export function Barista({ drinks, modifiers }: { drinks: Drink[]; modifiers: Mod
               </div>
             </div>
             <button className="btn btn--ghost btn--sm" onClick={() => setOpen(false)} aria-label="Close">
-              ✕
+              <Icon name="close" size={18} />
             </button>
           </header>
 

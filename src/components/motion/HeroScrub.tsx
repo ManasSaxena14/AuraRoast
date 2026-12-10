@@ -320,7 +320,7 @@ export function HeroScrub({ overlay }: HeroScrubProps) {
             // setState per scroll tick is a dropped-frame machine.
             progressRef.current = self.progress;
             seekRef.current(self.progress);
-            // The canvas fades to --roast-950 as the pin releases. Written as
+            // The canvas fades to --bg as the pin releases. Written as
             // opacity on the one element, not as an inherited custom property
             // that re-styles the whole hero subtree every frame.
             if (handoff) {
@@ -393,7 +393,7 @@ export function HeroScrub({ overlay }: HeroScrubProps) {
       <section ref={sectionRef} className="hero" aria-label="Bean to cup">
         <canvas ref={canvasRef} className="hero__canvas" aria-hidden="true" />
         <div className="hero__vignette" aria-hidden="true" />
-        {/* The canvas fades to --roast-950 as the pin releases, so the hero
+        {/* The canvas fades to --bg as the pin releases, so the hero
             hands off to the content beneath it rather than cutting (§14.6). */}
         <div ref={handoffRef} className="hero__handoff" aria-hidden="true" />
         {overlay}

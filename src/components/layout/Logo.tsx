@@ -1,40 +1,33 @@
 /**
- * AURA ROAST — the mark.
+ * AURA ROAST — the Seed.
  *
- * The brand's signature element is the Halo (§1.3): a thin amber arc with a
- * soft outer bloom. The logo is that Halo, opened at twelve o'clock, with a
- * single curl of steam rising out through the gap.
+ * A coffee cherry seen whole: one solid disc, split by a single leaf-shaped
+ * seam running from the lower left to the upper right. It is the fruit and the
+ * leaf of the Leaf & Cherry identity in one shape, and it is the bean inside
+ * the cherry — the seed every cup starts from.
  *
- * The gap is not decoration — it is the reason the mark works. A closed ring
- * is a generic roundel; an opened one with something escaping through it reads
- * as *aura*, and as the top of a cup, at the same time. Both words of the name
- * are in there: the atmosphere around the thing, and the thing that makes it.
- *
- * Geometry is fixed in a 64×64 box so the mark is identical at every size, and
- * strokes get an optical bump below 24px, where a hairline disappears.
+ * Construction (64 × 64 box):
+ *   – disc: centre (32, 32), radius 27 — 5 units of air on every side so the
+ *     mark sits optically level with a cap height when locked up with type;
+ *   – seam: a vesica between (18, 46) and (46, 18), drawn with two quadratic
+ *     curves whose control points sit 5√2 off the diagonal. The seam never
+ *     touches the edge: a closed disc stays a single, stamp-like silhouette
+ *     down to a 16px favicon.
+ * The disc and the seam are one compound path with an even-odd fill, so the
+ * seam is a true hole: it shows whatever sits behind the mark, on any colour,
+ * photograph or paper, with no ids and no masks.
  */
 
-const R = 24;
-const GAP_DEG = 30; // half-angle of the opening at twelve o'clock
-const point = (deg: number): [number, number] => [
-  32 + R * Math.cos((deg * Math.PI) / 180),
-  32 + R * Math.sin((deg * Math.PI) / 180),
-];
-const [ax, ay] = point(-90 + GAP_DEG);
-const [bx, by] = point(-90 - GAP_DEG);
-
-/** 300° of arc, opening centred on twelve o'clock. */
-export const HALO_ARC = `M ${ax.toFixed(2)} ${ay.toFixed(2)} A ${R} ${R} 0 1 1 ${bx.toFixed(2)} ${by.toFixed(2)}`;
-
-/** One confident S of steam, exiting centrally through the gap. */
-export const STEAM_CURL = 'M 30.6 43.5 C 24.5 35.8, 40.5 30.6, 33.2 20.6 C 29.4 16.1, 31.4 12.4, 34.0 8.6';
+export const SEED_DISC = 'M5 32a27 27 0 1 0 54 0a27 27 0 1 0-54 0Z';
+export const SEED_SEAM = 'M18 46Q26 26 46 18Q38 38 18 46Z';
+export const SEED_PATH = `${SEED_DISC}${SEED_SEAM}`;
 
 export interface LogoProps {
   size?: number;
-  /** Drops the bloom layer — for favicons and anywhere under ~32px. */
+  /** Kept for API compatibility; the Seed has no glow layer to drop. */
   flat?: boolean;
-  /** Draws itself once on mount. Off by default: a mark that re-animates on
-      every navigation stops reading as a logo and starts reading as a spinner. */
+  /** Plays the mark's one entrance: the cherry turns in and settles. Off by
+      default — a logo that re-animates on every navigation reads as a spinner. */
   animate?: boolean;
   title?: string;
   className?: string;
@@ -42,67 +35,31 @@ export interface LogoProps {
 
 export function LogoMark({
   size = 40,
-  flat = false,
   animate = false,
   title = 'Aura Roast',
   className,
 }: LogoProps) {
-  const small = size <= 24;
-  const arcWidth = small ? 3.4 : 2.6;
-  const curlWidth = small ? 3.0 : 2.3;
-  const showBloom = !flat && size >= 32;
-  const uid = `logo-${size}-${flat ? 'f' : 'b'}`;
-
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 64 64"
-      className={`logo-mark${animate ? ' logo-mark--draw' : ''}${className ? ` ${className}` : ''}`}
+      className={`logo-mark${animate ? ' logo-mark--enter' : ''}${className ? ` ${className}` : ''}`}
       role="img"
       aria-label={title}
     >
-      {showBloom ? (
-        <defs>
-          <filter id={uid} x="-70%" y="-70%" width="240%" height="240%">
-            {/* Pre-blurred once. Per §16.3 the bloom's OPACITY is what may ever
-                animate — never the blur radius, which is a per-frame paint. */}
-            <feGaussianBlur stdDeviation="3.4" />
-          </filter>
-        </defs>
-      ) : null}
-
-      {showBloom ? (
-        <g filter={`url(#${uid})`} opacity="0.34" aria-hidden="true">
-          <path
-            d={HALO_ARC}
-            fill="none"
-            stroke="var(--logo-bloom, #f2ce93)"
-            strokeWidth="6.5"
-            strokeLinecap="round"
-          />
-        </g>
-      ) : null}
-
-      <path
-        className="logo-mark__arc"
-        d={HALO_ARC}
-        pathLength={1}
-        fill="none"
-        stroke="var(--logo-arc, #d8a657)"
-        strokeWidth={arcWidth}
-        strokeLinecap="round"
-      />
-      <path
-        className="logo-mark__steam"
-        d={STEAM_CURL}
-        pathLength={1}
-        fill="none"
-        stroke="var(--logo-steam, #f0e8da)"
-        strokeWidth={curlWidth}
-        strokeLinecap="round"
-      />
+      <path className="logo-mark__seed" d={SEED_PATH} fillRule="evenodd" fill="var(--logo-fill, #c63d2f)" />
     </svg>
+  );
+}
+
+/** The wordmark: set in capitals, widely tracked, so it stays quiet beside the
+    display serif and the Seed carries the recognition. */
+export function Wordmark({ className }: { className?: string }) {
+  return (
+    <span className={`logo__word${className ? ` ${className}` : ''}`} aria-hidden="true">
+      Aura Roast
+    </span>
   );
 }
 
@@ -122,8 +79,8 @@ export function Logo({
     <span className={`logo logo--${layout}${className ? ` ${className}` : ''}`}>
       <LogoMark size={size} animate={animate} />
       <span className="logo__type">
-        <span className="logo__word">AURA ROAST</span>
-        {tagline ? <span className="logo__tag">Atmospheric Craft, Pure Origin</span> : null}
+        <Wordmark />
+        {tagline ? <span className="logo__tag">Atmospheric craft, pure origin</span> : null}
       </span>
     </span>
   );

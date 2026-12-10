@@ -6,7 +6,6 @@ import { RITUAL } from '@/data/ritual';
 import { Reveal } from '@/components/motion/Reveal';
 import { SplitText } from '@/components/motion/SplitText';
 import { Parallax } from '@/components/motion/Parallax';
-import { Halo } from '@/components/motion/Halo';
 import { CountUp } from '@/components/motion/CountUp';
 import { ImageReveal } from '@/components/motion/ImageReveal';
 import { PinnedSequence } from '@/components/motion/PinnedSequence';
@@ -35,7 +34,7 @@ export default async function HomePage() {
       <Hero />
 
       {/* Hero → content handoff: the headline reveals as the pin releases. */}
-      <section id="after-hero" className="section" data-skew>
+      <section id="after-hero" className="section">
         <div className="shell">
           <div className="grid-2" style={{ alignItems: 'end' }}>
             <SplitText
@@ -65,7 +64,7 @@ export default async function HomePage() {
       />
 
       {/* Featured origins strip — wipe reveal + capped parallax. */}
-      <section className="section" data-skew>
+      <section className="section">
         <div className="shell">
           <SectionHead
             eyebrow="Pure origin"
@@ -113,7 +112,7 @@ export default async function HomePage() {
       </section>
 
       {/* How it works — steps stagger, a connecting line draws under scrub. */}
-      <section className="section" data-skew>
+      <section className="section">
         <div className="shell">
           <SectionHead
             eyebrow="How it works"
@@ -147,7 +146,7 @@ export default async function HomePage() {
       </section>
 
       {/* Signature drinks — ScrollTrigger.batch, one trigger for the set. */}
-      <section className="section" data-skew>
+      <section className="section">
         <div className="shell">
           <SectionHead
             eyebrow="Atmospheric craft"
@@ -172,7 +171,6 @@ export default async function HomePage() {
               <ImageReveal direction="up" drift={0.06} className="manifesto__media">
                 <Image src="/img/editorial-table.webp" alt="" width={900} height={1000} sizes="(max-width: 899px) 90vw, 38vw" />
               </ImageReveal>
-              <Halo size={92} stroke={1.6} progress={0.75} />
             </div>
             <div className="manifesto__body">
               {MANIFESTO.paragraphs.map((p, i) => (
@@ -193,15 +191,18 @@ export default async function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="section" data-skew>
+      <section className="section">
         <div className="shell shell--narrow">
           <SectionHead eyebrow="Asked often" title="Straight answers." />
           <Reveal variant="stagger" stagger={0.06}>
             {FAQ.map((f) => (
-              <div key={f.q} className="faq-item">
-                <h3>{f.q}</h3>
-                <p className="muted">{f.a}</p>
-              </div>
+              <details key={f.q} className="faq-item">
+                <summary>
+                  <h3>{f.q}</h3>
+                  <span className="faq-item__icon" aria-hidden="true" />
+                </summary>
+                <p>{f.a}</p>
+              </details>
             ))}
           </Reveal>
         </div>

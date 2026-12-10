@@ -154,7 +154,7 @@ export function StoreLocator({ stores }: { stores: Store[] }) {
                   {state ? (
                     <span
                       className="badge"
-                      style={{ color: state.open ? 'var(--verdant-500)' : 'var(--smoke-400)' }}
+                      style={{ color: state.open ? 'var(--ok)' : 'var(--muted)' }}
                     >
                       {state.open ? '● ' : '○ '}
                       {state.label}

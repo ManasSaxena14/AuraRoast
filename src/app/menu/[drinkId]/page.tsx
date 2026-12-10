@@ -78,25 +78,15 @@ export default async function DrinkPage({ params }: { params: Promise<{ drinkId:
             </Parallax>
           </div>
 
-          <Reveal variant="rise" delay={0.05} className="stack-sm" >
-            <div style={{ marginTop: 'var(--space-5)' }}>
-              <DrinkBadges drink={drink} />
-            </div>
-            <p className="muted" style={{ marginTop: 'var(--space-4)' }}>
-              {drink.longDescription}
-            </p>
-          </Reveal>
-
-          {origin ? <OriginMini origin={origin} /> : null}
         </div>
 
-        <div>
+        <div className="detail__buy">
           <header className="stack-sm" style={{ marginBottom: 'var(--space-6)' }}>
             <p className="eyebrow">{origin ? origin.name : 'House recipe'}</p>
             <h1>{drink.name}</h1>
             <p className="lede">{drink.description}</p>
             <div className="row wrap" style={{ gap: 'var(--space-5)' }}>
-              <span className="mono" style={{ color: 'var(--aura-500)', fontSize: 'var(--text-lg)' }}>
+              <span className="mono" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: 'var(--text-lg)' }}>
                 {formatMoney(drink.basePrice)}
               </span>
               {rating.count > 0 ? <Rating value={rating.average} count={rating.count} /> : null}
@@ -108,12 +98,27 @@ export default async function DrinkPage({ params }: { params: Promise<{ drinkId:
             <SubscribeCard drinkId={drink.id} drinkName={drink.name} slug={drink.slug} />
           ) : null}
         </div>
+
+        {/* The long read and the farm: after the builder on a phone, under the
+            photograph on a wide screen. */}
+        <div className="detail__story">
+          <Reveal variant="rise" delay={0.05} className="stack-sm" >
+            <div>
+              <DrinkBadges drink={drink} />
+            </div>
+            <p className="muted" style={{ marginTop: 'var(--space-4)' }}>
+              {drink.longDescription}
+            </p>
+          </Reveal>
+
+          {origin ? <OriginMini origin={origin} /> : null}
+        </div>
       </div>
 
       <section className="section">
         <SectionHead
           eyebrow="What people say"
-          title={rating.count > 0 ? `${rating.count} reviews` : 'No reviews yet'}
+          title={rating.count > 0 ? `${rating.count} ${rating.count === 1 ? 'review' : 'reviews'}` : 'No reviews yet'}
         />
         <ReviewList drinkId={drink.id} initial={reviews} />
       </section>

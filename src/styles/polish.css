@@ -13,15 +13,12 @@ img.img-smart[data-state='loading'] {
   opacity: 0;
 }
 img.img-smart[data-state='loaded'] {
-  animation: img-develop 900ms var(--ease-aura) both;
+  animation: img-develop 560ms var(--ease-aura) both;
 }
 @keyframes img-develop {
   from {
     opacity: 0;
-    filter: blur(14px) saturate(0.6);
-  }
-  60% {
-    opacity: 1;
+    filter: blur(6px);
   }
   to {
     opacity: 1;
@@ -33,9 +30,9 @@ img.img-smart[data-state='loaded'] {
 :where(*):has(> img.img-smart[data-state='loading']) {
   background-image: linear-gradient(
     100deg,
-    rgb(242 206 147 / 0) 30%,
-    rgb(242 206 147 / 0.07) 50%,
-    rgb(242 206 147 / 0) 70%
+    rgb(232 226 207 / 0) 30%,
+    rgb(232 226 207 / 0.07) 50%,
+    rgb(232 226 207 / 0) 70%
   );
   background-size: 220% 100%;
   animation: img-shimmer 1.3s linear infinite;
@@ -61,8 +58,7 @@ img.img-smart[data-state='loaded'] {
   transform-origin: left;
   transform: scaleX(0);
   opacity: 0;
-  background: linear-gradient(90deg, var(--terra-600), var(--aura-500) 60%, var(--aura-300));
-  box-shadow: 0 0 12px rgb(216 166 87 / 0.6);
+  background: var(--accent);
 }
 .nav-progress[data-state='loading'] {
   opacity: 1;
@@ -87,69 +83,6 @@ img.img-smart[data-state='loaded'] {
   }
 }
 
-/* ── Cart button: the cup answers every add ───────────────────────── */
-.cart-button {
-  overflow: visible; /* the fill clips itself now, so the "+1" can fly */
-}
-.cart-button__clip {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-}
-.cart-button[data-bump='0'] {
-  animation: cart-bump-a 620ms var(--ease-bloom);
-}
-.cart-button[data-bump='1'] {
-  animation: cart-bump-b 620ms var(--ease-bloom);
-}
-@keyframes cart-bump-a {
-  0% { transform: scale(1); }
-  30% { transform: scale(1.18) rotate(-6deg); box-shadow: var(--glow-aura-strong); }
-  60% { transform: scale(0.96) rotate(3deg); }
-  100% { transform: scale(1); }
-}
-@keyframes cart-bump-b {
-  0% { transform: scale(1); }
-  30% { transform: scale(1.18) rotate(-6deg); box-shadow: var(--glow-aura-strong); }
-  60% { transform: scale(0.96) rotate(3deg); }
-  100% { transform: scale(1); }
-}
-.cart-button__count {
-  animation: count-pop 420ms var(--ease-bloom);
-}
-@keyframes count-pop {
-  from {
-    transform: scale(0.3);
-  }
-}
-.cart-button__plus {
-  position: absolute;
-  left: 50%;
-  top: -4px;
-  z-index: 3;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--aura-300);
-  text-shadow: 0 0 10px rgb(216 166 87 / 0.7);
-  pointer-events: none;
-  animation: plus-float 900ms var(--ease-aura) forwards;
-}
-@keyframes plus-float {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 6px) scale(0.6);
-  }
-  25% {
-    opacity: 1;
-    transform: translate(-50%, -8px) scale(1.1);
-  }
-  to {
-    opacity: 0;
-    transform: translate(-50%, -26px) scale(0.9);
-  }
-}
-
 /* ── Drawer: lines and suggestions arrive in order ────────────────── */
 .drawer .cart-line {
   animation: line-in var(--dur-lg) var(--ease-aura) both;
@@ -170,8 +103,8 @@ img.img-smart[data-state='loaded'] {
   border: var(--hairline);
   border-radius: var(--radius-md);
   background:
-    radial-gradient(120% 80% at 0% 0%, rgb(216 166 87 / 0.08), transparent 60%),
-    var(--roast-800);
+    radial-gradient(120% 80% at 0% 0%, rgb(226 90 75 / 0.08), transparent 60%),
+    var(--surface);
   animation: line-in var(--dur-lg) var(--ease-aura) both 260ms;
 }
 .pair-suggest__row {
@@ -197,7 +130,7 @@ img.img-smart[data-state='loaded'] {
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius-sm);
-  background: var(--roast-900);
+  background: var(--bg-2);
 }
 .pair-suggest__media img {
   width: 100%;
@@ -217,8 +150,9 @@ img.img-smart[data-state='loaded'] {
   overflow: hidden;
 }
 .pair-suggest__price {
-  font-size: 11px;
-  color: var(--aura-500);
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 500;
 }
 .pair-suggest__add {
   width: 26px;
@@ -226,10 +160,10 @@ img.img-smart[data-state='loaded'] {
   flex: none;
   display: grid;
   place-items: center;
-  border: 1px solid rgb(216 166 87 / 0.5);
+  border: 1px solid rgb(226 90 75 / 0.5);
   border-radius: var(--radius-full);
   background: transparent;
-  color: var(--aura-500);
+  color: var(--accent);
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
@@ -239,8 +173,8 @@ img.img-smart[data-state='loaded'] {
     transform var(--dur-sm) var(--ease-bloom);
 }
 .pair-suggest__add:hover {
-  background: var(--aura-500);
-  color: var(--roast-950);
+  background: var(--accent);
+  color: var(--bg);
   transform: rotate(90deg) scale(1.1);
 }
 .pair-suggest__add:active {
@@ -263,9 +197,26 @@ img.img-smart[data-state='loaded'] {
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: var(--space-4);
 }
-.pairing-card[data-best='true'] {
-  border-color: rgb(216 166 87 / 0.38);
-  box-shadow: var(--glow-aura);
+@media (max-width: 639px) {
+  .pairings-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .pairing-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-top: var(--hairline);
+  }
+  .pairing-card .drink-card__media {
+    aspect-ratio: 1;
+  }
+  .pairing-card .pairing-card__flag {
+    top: 6px;
+    left: 6px;
+    padding: 2px 8px;
+  }
 }
 .pairing-card__flag {
   position: absolute;
@@ -274,12 +225,10 @@ img.img-smart[data-state='loaded'] {
   z-index: 1;
   padding: 3px 10px;
   border-radius: var(--radius-full);
-  background: var(--aura-500);
-  color: var(--roast-950);
-  font-size: 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   box-shadow: 0 4px 16px -4px rgb(0 0 0 / 0.6);
 }
 
@@ -289,8 +238,8 @@ img.img-smart[data-state='loaded'] {
   gap: var(--space-2);
 }
 .pin-field .input {
-  font-family: var(--font-mono), monospace;
-  letter-spacing: 0.3em;
+  font-family: var(--font-body), sans-serif;
+  letter-spacing: 0.01em;
   max-width: 220px;
 }
 .pin-field[data-status='checking'] .field__hint {
@@ -301,18 +250,18 @@ img.img-smart[data-state='loaded'] {
   align-items: center;
   gap: var(--space-2);
   font-size: var(--text-sm);
-  color: var(--mist-100);
+  color: var(--ink);
   animation: line-in var(--dur-md) var(--ease-aura) both;
 }
 .pin-field__area strong {
-  color: var(--aura-300);
+  color: var(--accent-hi);
 }
 .pin-field__dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--verdant-500);
-  box-shadow: 0 0 0 4px rgb(108 143 106 / 0.2);
+  background: var(--ok);
+  box-shadow: 0 0 0 4px rgb(127 176 142 / 0.2);
   animation: halo-pulse 1.8s var(--ease-aura) infinite;
 }
 
@@ -330,15 +279,14 @@ img.img-smart[data-state='loaded'] {
   gap: 6px;
   padding: 4px 10px 4px 8px;
   border-radius: var(--radius-full);
-  background: rgb(18 13 10 / 0.78);
+  background: rgb(15 29 23 / 0.78);
   backdrop-filter: blur(6px);
-  border: 1px solid rgb(242 206 147 / 0.2);
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--mist-100);
+  border: 1px solid rgb(232 226 207 / 0.2);
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  color: var(--ink);
   pointer-events: none;
+  font-weight: 500;
 }
 .track__live-dot {
   width: 7px;
@@ -349,7 +297,7 @@ img.img-smart[data-state='loaded'] {
   animation: live-ping 1.6s var(--ease-aura) infinite;
 }
 .track__live-badge[data-settled='true'] .track__live-dot {
-  background: var(--verdant-500);
+  background: var(--ok);
   animation: none;
 }
 @keyframes live-ping {
@@ -364,7 +312,7 @@ img.img-smart[data-state='loaded'] {
   }
 }
 .track__dest {
-  background: var(--roast-800);
+  background: var(--surface);
   border: var(--hairline);
   padding: var(--space-4);
 }
@@ -375,10 +323,10 @@ img.img-smart[data-state='loaded'] {
   width: fit-content;
   padding: 2px 10px;
   border-radius: var(--radius-full);
-  border: 1px solid rgb(216 166 87 / 0.35);
-  color: var(--aura-300);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  border: 1px solid rgb(226 90 75 / 0.35);
+  color: var(--accent-hi);
+  font-size: 12px;
+  font-weight: 500;
 }
 
 /* ── Buttons: a sheen crosses the primary on hover ─────────────────── */
@@ -416,11 +364,12 @@ img.img-smart[data-state='loaded'] {
 /* ── Toasts arrive with a touch more life ──────────────────────────── */
 .toast--success .toast__glyph {
   display: inline-block;
-  animation: glyph-spin 600ms var(--ease-bloom);
+  animation: glyph-spin 420ms var(--ease-aura);
 }
 @keyframes glyph-spin {
   from {
-    transform: scale(0) rotate(-180deg);
+    transform: scale(0.4);
+    opacity: 0;
   }
 }
 
@@ -440,41 +389,11 @@ img.img-smart[data-state='loaded'] {
 
 /* ── Selection and focus, in the brand's own light ─────────────────── */
 ::selection {
-  background: rgb(216 166 87 / 0.35);
-  color: var(--mist-100);
+  background: rgb(226 90 75 / 0.35);
+  color: var(--ink);
 }
 :focus-visible {
   transition: outline-offset var(--dur-sm) var(--ease-bloom);
-}
-
-/* ── Spotlight: light that follows the pointer across cards ──────────
-   Positioned by components/motion/Spotlight.tsx. Shown only on hover, on
-   devices that have one; `isolation` keeps the glow under card content. */
-@media (hover: hover) and (pointer: fine) {
-  :is(.drink-card, .pairing, .store-row) {
-    isolation: isolate;
-  }
-  .store-row {
-    position: relative; /* the only one of the three not already positioned */
-  }
-  :is(.drink-card, .pairing, .store-row)::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    background: radial-gradient(
-      320px circle at var(--mx, 50%) var(--my, 50%),
-      rgb(242 206 147 / 0.09),
-      transparent 65%
-    );
-    transition: opacity var(--dur-md) var(--ease-aura);
-  }
-  :is(.drink-card, .pairing, .store-row):hover::after {
-    opacity: 1;
-  }
 }
 
 /* ── Stepper: the number pops when it changes ──────────────────────── */
@@ -489,7 +408,7 @@ img.img-smart[data-state='loaded'] {
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--roast-900);
+  background: var(--bg-2);
 }
 
 /* ── /origins: the map as a stage ─────────────────────────────────── */
@@ -510,7 +429,7 @@ img.img-smart[data-state='loaded'] {
   height: calc(var(--header-h) + var(--announce-h) + var(--space-8));
   z-index: 500;
   pointer-events: none;
-  background: linear-gradient(180deg, rgb(18 13 10 / 0.92), rgb(18 13 10 / 0.5) 55%, transparent);
+  background: linear-gradient(180deg, rgb(15 29 23 / 0.92), rgb(15 29 23 / 0.5) 55%, transparent);
 }
 .origins-map .map-shell {
   position: absolute;
@@ -520,7 +439,7 @@ img.img-smart[data-state='loaded'] {
   padding: var(--space-3) var(--space-4);
   border: var(--hairline);
   border-radius: var(--radius-md);
-  background: rgb(18 13 10 / 0.72);
+  background: rgb(15 29 23 / 0.72);
   backdrop-filter: blur(10px);
   box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.8);
   animation: line-in var(--dur-lg) var(--ease-aura) both 300ms;
@@ -533,7 +452,7 @@ img.img-smart[data-state='loaded'] {
     transform var(--dur-md) var(--ease-aura);
 }
 .origins-map__legend-item:hover {
-  color: var(--mist-100);
+  color: var(--ink);
   transform: translateX(-3px);
 }
 .origins-map__legend-item[data-active]::after {
@@ -545,8 +464,8 @@ img.img-smart[data-state='loaded'] {
   height: 7px;
   margin-top: -3.5px;
   border-radius: 50%;
-  background: var(--aura-500);
-  box-shadow: 0 0 0 3px rgb(216 166 87 / 0.2);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgb(226 90 75 / 0.2);
   animation: halo-pulse 1.8s var(--ease-aura) infinite;
 }
 .origins-map__overlay h1 {

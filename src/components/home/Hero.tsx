@@ -5,6 +5,7 @@ import { HeroScrub } from '@/components/motion/HeroScrub';
 import { SteamCanvas } from '@/components/motion/SteamCanvas';
 import { scrollTo } from '@/components/motion/SmoothScroll';
 import { HERO } from '@/data/content';
+import { SEED_DISC, SEED_SEAM } from '@/components/layout/Logo';
 
 export function Hero() {
   const [brandRevealed, setBrandRevealed] = useState(false);
@@ -50,28 +51,13 @@ export function Hero() {
           the whole homepage down. See HeroScrub.tsx. */}
       <div className="brand-gate" data-active={brandRevealed && !brandSeen ? 'true' : undefined} aria-hidden="true">
         <div className="brand-gate__inner">
-          <svg viewBox="0 0 120 120" width="80" height="80" className="brand-gate__logo">
-            {/* Cup arc */}
-            <circle cx="60" cy="60" r="42" fill="none" stroke="var(--aura-500)" strokeWidth="2.5"
-              strokeDasharray="264" strokeDashoffset="264"
-              className="brand-gate__arc"
-              style={{ transformOrigin: '60px 60px' }}
-            />
-            {/* Steam */}
-            <path d="M52 36c0-8 4-14 8-14s8 6 8 14" fill="none" stroke="var(--aura-300)" strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeDasharray="30" strokeDashoffset="30"
-              className="brand-gate__steam"
-              style={{ transformOrigin: '60px 36px' }}
-            />
-            <path d="M68 32c0-6 3-10 6-10s6 4 6 10" fill="none" stroke="var(--aura-300)" strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeDasharray="24" strokeDashoffset="24"
-              className="brand-gate__steam brand-gate__steam--delayed"
-              style={{ transformOrigin: '72px 32px' }}
-            />
+          {/* The Seed lands as a whole cherry, then the seam opens. The gate's
+              ground is the page colour, so the seam can be drawn in it. */}
+          <svg viewBox="0 0 64 64" width="84" height="84" className="brand-gate__logo">
+            <path d={SEED_DISC} fill="var(--accent-fill-hi)" className="brand-gate__disc" />
+            <path d={SEED_SEAM} fill="var(--bg)" className="brand-gate__seam" />
           </svg>
-          <p className="brand-gate__wordmark">AURA ROAST</p>
+          <p className="brand-gate__wordmark">Aura Roast</p>
         </div>
       </div>
 
@@ -86,20 +72,21 @@ export function Hero() {
                   {/* The LCP element. It is NEVER animated — the content around
                       it reveals instead (§14.3, §16.2). */}
                   <h1 className="hero__title">
-                    {HERO.headlineLines[0]}
-                    <br />
-                    <em>{HERO.headlineLines[1]}</em>
+                    <span>{HERO.headlineLines[0]}</span>
+                    <span>{HERO.headlineLines[1]}</span>
                   </h1>
-                  <p className="hero__sub">{HERO.sub}</p>
-                  {/* Keyboard-reachable BEFORE the scrub finishes. A pin must
-                      never trap a keyboard user in a decorative sequence (§17.4). */}
-                  <div className="hero__ctas">
-                    <Link href={HERO.primaryCta.href} className="btn btn--primary btn--lg" prefetch>
-                      {HERO.primaryCta.label}
-                    </Link>
-                    <Link href={HERO.secondaryCta.href} className="btn btn--outline btn--lg" prefetch>
-                      {HERO.secondaryCta.label}
-                    </Link>
+                  <div className="hero__aside">
+                    <p className="hero__sub">{HERO.sub}</p>
+                    {/* Keyboard-reachable BEFORE the scrub finishes. A pin must
+                        never trap a keyboard user in a decorative sequence (§17.4). */}
+                    <div className="hero__ctas">
+                      <Link href={HERO.primaryCta.href} className="btn btn--light btn--lg" prefetch>
+                        {HERO.primaryCta.label}
+                      </Link>
+                      <Link href={HERO.secondaryCta.href} className="btn btn--outline btn--lg" prefetch>
+                        {HERO.secondaryCta.label}
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>

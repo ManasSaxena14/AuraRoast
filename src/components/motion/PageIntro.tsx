@@ -25,9 +25,20 @@ export function PageIntro() {
     if (prefersReducedMotion()) return;
     // After the route has painted — the view transition snapshots first.
     let tl: gsap.core.Timeline | null = null;
-    const raf = requestAnimationFrame(() => {
+    let raf = 0;
+    let tries = 0;
+    /* A page head inside a streamed client component may still be waiting
+       for React to hydrate it. Styling it before then makes React report a
+       hydration mismatch, so wait until React owns the node (it tags hydrated
+       elements with a `__reactFiber` key) — for at most ~1s. */
+    const hydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith('__reactFiber'));
+    const start = () => {
       const head = document.querySelector<HTMLElement>('main .page-head');
       if (!head) return;
+      if (!hydrated(head) && tries++ < 60) {
+        raf = requestAnimationFrame(start);
+        return;
+      }
       const free = (el: Element | null): el is HTMLElement =>
         !!el && !el.matches(SELF_ANIMATED) && !el.closest(SELF_ANIMATED);
 
@@ -52,7 +63,8 @@ export function PageIntro() {
           free(h1) ? '-=0.75' : 0,
         );
       }
-    });
+    };
+    raf = requestAnimationFrame(start);
     return () => {
       cancelAnimationFrame(raf);
       tl?.progress(1).kill(); // never leave a header half-revealed

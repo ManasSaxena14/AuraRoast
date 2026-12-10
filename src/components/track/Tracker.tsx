@@ -26,6 +26,7 @@ import { Field } from '@/components/ui/Field';
 import { toast } from '@/components/toast/ToastProvider';
 import { contactFor } from '@/lib/device-orders';
 import type { Order, OrderStatus, PaymentStatus } from '@/domain/types';
+import { Icon } from '@/components/ui/Icon';
 
 const MapCanvas = dynamic(() => import('@/components/map/MapCanvas'), {
   ssr: false,
@@ -262,7 +263,7 @@ export function Tracker({
             animateOnMount={false}
             label={`Order ${Math.round(progress * 100)}% of the way`}
           >
-            <span className="mono" style={{ fontSize: 'var(--text-sm)', color: 'var(--aura-500)' }}>
+            <span className="mono" style={{ fontSize: 'var(--text-sm)', color: 'var(--accent)' }}>
               {Math.round(progress * 100)}%
             </span>
           </Halo>
@@ -310,7 +311,7 @@ export function Tracker({
               ariaLabel="Live courier map"
             />
           </div>
-          <p className="mono muted" style={{ fontSize: 10, marginTop: 'var(--space-3)' }}>
+          <p className="mono muted" style={{ fontSize: 12, marginTop: 'var(--space-3)' }}>
             {data
               ? `Route from ${data.routeSource === 'osrm' ? 'OSRM road data' : 'a synthesized path'} · fetched once at confirmation and stored · `
               : 'Loading the route · '}
@@ -352,13 +353,13 @@ export function Tracker({
                 data-active={s.active || undefined}
                 data-pending={!s.done && !s.active ? 'true' : undefined}
               >
-                <span className="timeline__node">{s.done ? '✓' : ''}</span>
+                <span className="timeline__node">{s.done ? <Icon name="check" size={13} /> : null}</span>
                 <div className="stack-sm">
                   <span className="timeline__label">{ORDER_STAGE_COPY[s.name]?.label}</span>
                   <span className="muted" style={{ fontSize: 'var(--text-sm)' }}>
                     {ORDER_STAGE_COPY[s.name]?.detail}
                   </span>
-                  <span className="mono muted" style={{ fontSize: 10 }}>
+                  <span className="mono muted" style={{ fontSize: 12 }}>
                     {new Date(s.startsAtMs).toLocaleTimeString('en-IN', {
                       timeZone: 'Asia/Kolkata',
                       hour: '2-digit',
@@ -419,19 +420,19 @@ export function Tracker({
 
           {order.fulfillment === 'delivery' && (order.addressLine || data?.destination) ? (
             <div className="card stack-sm track__dest">
-              <p className="eyebrow" style={{ fontSize: 10, letterSpacing: '0.08em' }}>Delivery destination</p>
+              <p className="eyebrow" style={{ fontSize: 12 }}>Delivery destination</p>
               <p style={{ fontSize: 'var(--text-sm)', fontWeight: 500 }}>
                 {order.addressLine || 'Pinned location on map'}
               </p>
               {order.deliveryPincode ? (
                 <p className="track__pin mono">
-                  <span aria-hidden="true">⌖</span> PIN {order.deliveryPincode}
+                  <Icon name="pin" size={14} /> PIN {order.deliveryPincode}
                 </p>
               ) : null}
               {mounted && etaMs != null && etaMs > 0 && status !== 'cancelled' ? (
                 <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
                   Expected around{' '}
-                  <strong style={{ color: 'var(--aura-300)' }}>
+                  <strong style={{ color: 'var(--accent-hi)' }}>
                     {new Date(Date.now() + etaMs).toLocaleTimeString('en-IN', {
                       timeZone: 'Asia/Kolkata',
                       hour: '2-digit',
@@ -465,7 +466,7 @@ export function Tracker({
               <span>Total</span>
               <span className="mono">{formatMoney(order.total)}</span>
             </div>
-            <p className="muted" style={{ fontSize: 11, marginTop: 'var(--space-4)' }}>
+            <p className="muted" style={{ fontSize: 12, marginTop: 'var(--space-4)' }}>
               Paid by {order.paymentMethod === 'cash' ? 'cash' : 'UPI'} ·{' '}
               {order.fulfillment === 'pickup' ? 'collection' : 'delivery'} · placed{' '}
               {/* Pinned to the shop's zone: without it the server formats in

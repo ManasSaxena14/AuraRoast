@@ -1,9 +1,9 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { listDrinks } from '@/repositories';
+import { listDrinks, listOrigins } from '@/repositories';
 import { Reveal } from '@/components/motion/Reveal';
 import { MenuBrowser } from '@/components/menu/MenuBrowser';
-import { DrinkCardSkeleton } from '@/components/ui/DrinkCard';
+import { DrinkRowSkeleton, type OriginLabel } from '@/components/ui/DrinkCard';
 
 export const metadata: Metadata = {
   title: 'Menu',
@@ -11,7 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default async function MenuPage() {
-  const drinks = await listDrinks();
+  const [drinks, originList] = await Promise.all([listDrinks(), listOrigins()]);
+  const origins: Record<string, OriginLabel> = Object.fromEntries(
+    originList.map((o) => [o.id, { name: o.name, altitudeM: o.altitudeM }]),
+  );
 
   return (
     <div className="shell">
@@ -30,14 +33,14 @@ export default async function MenuPage() {
 
       <Suspense
         fallback={
-          <div className="grid-drinks">
-            {Array.from({ length: 8 }).map((_, i) => (
-              <DrinkCardSkeleton key={i} />
+          <div className="drink-list">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <DrinkRowSkeleton key={i} />
             ))}
           </div>
         }
       >
-        <MenuBrowser drinks={drinks} />
+        <MenuBrowser drinks={drinks} origins={origins} />
       </Suspense>
       <div style={{ height: 'var(--space-10)' }} />
     </div>

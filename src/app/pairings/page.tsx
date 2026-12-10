@@ -226,7 +226,7 @@ export default function PairingsPage() {
         if (!lead) return null;
 
         return (
-          <section key={family.slug} id={family.slug} className="section pairing-family" data-skew>
+          <section key={family.slug} id={family.slug} className="section pairing-family">
             <div className="shell">
               <div className="pairing-family__head">
                 {/* The zero-JS scroll layer (§14.5) — an eyebrow does not

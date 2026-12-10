@@ -156,7 +156,7 @@ export default function LocationsPage() {
       </header>
 
       {/* Contents. Six chapters, and how many rooms each one holds. */}
-      <section className="section section--flush" data-skew>
+      <section className="section section--flush">
         <div className="shell">
           <nav aria-label="Cities on this page">
             <Reveal variant="stagger" stagger={0.05} className="loc-index">
@@ -174,7 +174,7 @@ export default function LocationsPage() {
         </div>
       </section>
 
-      {/* The chapters. No [data-skew] here — the aside is CSS-sticky, and a
+      {/* The chapters. The aside is CSS-sticky, and a
           transform on its ancestor would drag it around every frame. */}
       {groups.map((g, i) => {
         const cityDay = bookends(g.stores);
@@ -268,7 +268,7 @@ export default function LocationsPage() {
       })}
 
       {/* What a directory usually leaves out: the part that is identical. */}
-      <section className="section" data-skew>
+      <section className="section">
         <div className="shell">
           <SectionHead
             eyebrow="The constants"

@@ -14,6 +14,19 @@ import { formatMoneyShort } from '@/domain/money';
 import { Badge } from './bits';
 import type { Drink } from '@/domain/types';
 
+/** What a menu row needs to say about where a drink grew. */
+export interface OriginLabel {
+  name: string;
+  altitudeM: number;
+}
+
+const ROAST_LABEL: Record<string, string> = {
+  light: 'Light roast',
+  medium: 'Medium roast',
+  medium_dark: 'Medium-dark roast',
+  dark: 'Dark roast',
+};
+
 export function DrinkCard({
   drink,
   priority = false,
@@ -51,13 +64,11 @@ export function DrinkCard({
         />
       </div>
       <div className="drink-card__body">
-        <div className="row-between" style={{ alignItems: 'flex-start' }}>
+        <div className="row-between" style={{ alignItems: 'baseline' }}>
           <Heading className="drink-card__title">{drink.name}</Heading>
           <span className="drink-card__price">{formatMoneyShort(drink.basePrice)}</span>
         </div>
-        <p className="muted" style={{ fontSize: 'var(--text-sm)' }}>
-          {drink.description}
-        </p>
+        <p style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-soft)' }}>{drink.description}</p>
         <div className="drink-card__notes">
           {drink.tastingNotes.slice(0, 3).map((n) => (
             <span key={n} className="drink-card__note">
@@ -67,6 +78,73 @@ export function DrinkCard({
         </div>
       </div>
     </Link>
+  );
+}
+
+/**
+ * The menu's row: the cup, the name set large, where it grew, the price.
+ * Same link, same shared-element name as the card, so the morph into the
+ * drink page still runs from whichever one was tapped.
+ */
+export function DrinkRow({
+  drink,
+  origin,
+  priority = false,
+}: {
+  drink: Drink;
+  origin?: OriginLabel;
+  priority?: boolean;
+}) {
+  const roast = drink.roast ? ROAST_LABEL[drink.roast] : null;
+  const where = origin ? `${origin.name.split(',')[0]} · ${origin.altitudeM.toLocaleString('en-IN')} m` : null;
+  return (
+    <Link
+      href={`/menu/${drink.slug}`}
+      prefetch
+      id={`card-${drink.slug}`}
+      className="drink-row drink-card--row"
+      data-soldout={!drink.isAvailable || undefined}
+      style={{ '--vt-name': `drink-${drink.slug}` } as React.CSSProperties}
+    >
+      <div className="drink-row__media drink-card__media">
+        <Image src={drink.imageUrl} alt="" width={400} height={320} priority={priority} sizes="132px" />
+      </div>
+      <div className="drink-row__main">
+        <h3 className="drink-row__title">{drink.name}</h3>
+        <p className="drink-row__desc">{drink.description}</p>
+        <p className="drink-row__meta drink-row__meta--inline">
+          {where ? <span>{where}</span> : null}
+          <span>{drink.tastingNotes.slice(0, 3).join(', ')}</span>
+        </p>
+        <div className="row wrap" style={{ gap: 6 }}>
+          {!drink.isAvailable ? <Badge tone="muted">Sold out today</Badge> : null}
+          {drink.isSeasonal ? <Badge tone="seasonal">Seasonal</Badge> : null}
+        </div>
+      </div>
+      <p className="drink-row__meta drink-row__meta--col">
+        {where ? <span style={{ color: 'var(--ink-soft)' }}>{where}</span> : null}
+        {roast ? <span>{roast}</span> : null}
+        <span>{drink.tastingNotes.slice(0, 3).join(', ')}</span>
+      </p>
+      <div className="drink-row__side">
+        <span className="drink-row__price">{formatMoneyShort(drink.basePrice)}</span>
+        <span className="drink-row__go" aria-hidden="true">
+          {drink.isAvailable ? 'Build it' : 'Read more'}
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+export function DrinkRowSkeleton() {
+  return (
+    <div className="drink-row" aria-hidden="true">
+      <div className="drink-row__media skeleton" />
+      <div className="drink-row__main">
+        <div className="skeleton" style={{ height: 28, width: '45%' }} />
+        <div className="skeleton" style={{ height: 14, width: '70%' }} />
+      </div>
+    </div>
   );
 }
 

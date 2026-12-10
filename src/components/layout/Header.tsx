@@ -4,14 +4,13 @@
  * and must never be part of the transition snapshot (§13.3).
  *
  * Global behaviours (§14.6): sticky fade past 80px, where the backdrop blur
- * and the --roast-900/80 background appear together, plus the scroll-progress
+ * and the --bg-2/80 background appear together, plus the scroll-progress
  * Halo which is driven by CSS scroll timeline, not JS.
  */
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { NAV } from '@/config/site';
-import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { useCart } from '@/components/cart/CartProvider';
 import { formatMoneyShort } from '@/domain/money';
 import { FREE_DELIVERY_THRESHOLD } from '@/domain/pricing';
@@ -31,6 +30,15 @@ export function Header() {
       setAnnounceDismissed(localStorage.getItem('aura.announce') === '1');
     } catch { /* unavailable */ }
   }, []);
+
+  /* Sticky bars below the header (the menu filter) need to know whether the
+     announcement strip is adding height above them. */
+  useEffect(() => {
+    document.documentElement.style.setProperty(
+      '--announce-offset',
+      announceDismissed ? '0px' : 'var(--announce-h)',
+    );
+  }, [announceDismissed]);
 
   const dismissAnnounce = () => {
     setAnnounceDismissed(true);
@@ -67,7 +75,11 @@ export function Header() {
   }, [count]);
 
   return (
-    <header className="header" data-scrolled={scrolled || undefined}>
+    <header
+      className="header"
+      data-scrolled={scrolled || undefined}
+      data-over-hero={pathname === '/' || undefined}
+    >
       {/* Announcement bar — dismissible, never required. No role="banner":
           the <header> above is already the document banner and ARIA forbids
           nesting one inside another. */}
@@ -86,7 +98,7 @@ export function Header() {
       )}
       <div className="header__inner">
         <Link href="/" className="header__brand" aria-label="AURA ROAST — home">
-          <Logo size={30} tagline />
+          <Logo size={30} animate />
         </Link>
 
         <nav className="header__nav" aria-label="Primary">
@@ -104,7 +116,6 @@ export function Header() {
         </nav>
 
         <div className="header__actions">
-          <ScrollProgress />
           <AccountLink className="btn btn--ghost btn--sm header__account" />
           <button
             className="cart-button"
@@ -112,22 +123,18 @@ export function Header() {
             aria-label={`Open cart, ${count} items`}
             data-bump={bump ? bump.key % 2 : undefined}
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
               <path
                 d="M4 7h16l-1.4 11.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 7Zm4 0V5.5a4 4 0 0 1 8 0V7"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.5"
+                strokeWidth="1.6"
                 strokeLinecap="round"
               />
             </svg>
-            {/* The cup fills as items are added — the one place the overshoot
-                curve is unambiguously correct (Part 15). */}
-            <span className="cart-button__clip" aria-hidden="true">
-              <span className="cart-button__fill" style={{ transform: `scaleY(${Math.min(1, count / 6)})` }} />
-            </span>
+            <span>Cart</span>
             {count > 0 ? (
-              <span key={count} className="cart-button__count mono">
+              <span key={count} className="cart-button__count">
                 {count}
               </span>
             ) : null}
@@ -151,7 +158,12 @@ export function Header() {
       {menuOpen ? (
         <nav className="header__mobile" aria-label="Primary mobile">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="header__mobile-link">
+            <Link
+              key={item.href}
+              href={item.href}
+              className="header__mobile-link"
+              aria-current={pathname.startsWith(item.href) ? 'page' : undefined}
+            >
               {item.label}
             </Link>
           ))}

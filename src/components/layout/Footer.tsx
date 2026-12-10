@@ -3,10 +3,10 @@ import { FOOTER_NAV } from '@/config/site';
 import { FOOTER_NOTE } from '@/data/content';
 import { CITIES, DEFAULT_STORE } from '@/data/stores';
 import { Reveal } from '@/components/motion/Reveal';
-import { Magnetic } from '@/components/motion/Magnetic';
 import { Logo } from './Logo';
 import { FooterLive } from './FooterLive';
 import { FooterWordmark } from './FooterWordmark';
+import { FooterCta } from './FooterCta';
 
 /**
  * The footer, in three registers: an invitation (the CTA band), the index
@@ -18,37 +18,14 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="footer">
-      <div className="footer__aura" aria-hidden="true" />
-
       <div className="shell">
-        {/* ── Invitation ──────────────────────────────────────────── */}
-        <Reveal variant="rise" className="footer-cta">
-          <div className="stack-sm">
-            <p className="eyebrow" style={{ marginBottom: 0 }}>
-              Open today across six cities
-            </p>
-            <h2 className="footer-cta__title">
-              Your next cup is
-              <br />
-              <em>twelve minutes</em> away.
-            </h2>
-          </div>
-          <div className="footer-cta__actions">
-            <Magnetic>
-              <Link href="/menu" className="btn btn--primary btn--lg">
-                Order now
-              </Link>
-            </Magnetic>
-            <Link href="/reservations" className="btn btn--outline btn--lg">
-              Reserve a table
-            </Link>
-          </div>
-        </Reveal>
+        {/* ── Invitation (steps aside mid-order) ─────────────────── */}
+        <FooterCta />
 
         {/* ── Index ───────────────────────────────────────────────── */}
         <div className="footer__grid">
           <Reveal variant="rise" className="footer__brand">
-            <Logo size={48} tagline />
+            <Logo size={38} tagline className="logo--lg" />
             <p className="muted footer__about">
               Roasted in Koramangala every Tuesday and Friday, on a truck to all twelve rooms the
               same week. Every bag carries a roast date, never a best-before.
