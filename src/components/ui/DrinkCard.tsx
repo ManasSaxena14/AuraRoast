@@ -110,7 +110,7 @@ export function DrinkRow({
         <Image src={drink.imageUrl} alt="" width={400} height={320} priority={priority} sizes="132px" />
       </div>
       <div className="drink-row__main">
-        <h3 className="drink-row__title">{drink.name}</h3>
+        <h2 className="drink-row__title">{drink.name}</h2>
         <p className="drink-row__desc">{drink.description}</p>
         <p className="drink-row__meta drink-row__meta--inline">
           {where ? <span>{where}</span> : null}

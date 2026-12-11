@@ -18,10 +18,19 @@ import { gsap, prefersReducedMotion } from './gsap';
 
 const SELF_ANIMATED = '[data-reveal], .split';
 
+/* The first page of a visit arrives server-rendered and is already on screen
+   at first paint; fading its heading out and back in after hydration only
+   delays the largest paint and flickers. The intro plays on navigations. */
+let firstLoad = true;
+
 export function PageIntro() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (firstLoad) {
+      firstLoad = false;
+      return;
+    }
     if (prefersReducedMotion()) return;
     // After the route has painted — the view transition snapshots first.
     let tl: gsap.core.Timeline | null = null;

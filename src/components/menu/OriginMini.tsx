@@ -40,7 +40,7 @@ export function OriginMini({ origin }: { origin: Origin }) {
             <p className="eyebrow" style={{ marginBottom: 0 }}>
               Grown at
             </p>
-            <h3 style={{ fontSize: 'var(--text-lg)' }}>{origin.name}</h3>
+            <h2 style={{ fontSize: 'var(--text-lg)' }}>{origin.name}</h2>
           </div>
           <Link href={`/origins?focus=${origin.slug}`} className="link-arrow">
             The story <span aria-hidden="true">→</span>
@@ -72,20 +72,20 @@ export function OriginMini({ origin }: { origin: Origin }) {
 
         <dl className="origin-panel__facts" style={{ marginTop: 'var(--space-4)' }}>
           <div className="origin-panel__fact">
-            <strong>Altitude</strong>
-            {origin.altitudeM}m
+            <dt>Altitude</dt>
+            <dd>{origin.altitudeM}m</dd>
           </div>
           <div className="origin-panel__fact">
-            <strong>Process</strong>
-            {origin.process}
+            <dt>Process</dt>
+            <dd>{origin.process}</dd>
           </div>
           <div className="origin-panel__fact">
-            <strong>Varietal</strong>
-            {origin.varietal}
+            <dt>Varietal</dt>
+            <dd>{origin.varietal}</dd>
           </div>
           <div className="origin-panel__fact">
-            <strong>Grower</strong>
-            {origin.farmerName}
+            <dt>Grower</dt>
+            <dd>{origin.farmerName}</dd>
           </div>
         </dl>
       </div>

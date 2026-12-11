@@ -971,7 +971,7 @@ fieldset.builder-group {
   gap: var(--space-3);
   font-size: var(--text-xs);
 }
-.origin-panel__fact strong {
+.origin-panel__fact dt {
   display: block;
   font-family: var(--font-body), sans-serif;
   font-size: 12px;
@@ -1606,15 +1606,19 @@ fieldset.builder-group {
   gap: var(--space-4);
   padding: var(--space-3) 0;
   border-top: 1px solid rgb(232 226 207 / 0.08);
-  opacity: 0.32;
   transform: translateX(-6px);
-  transition:
-    opacity var(--dur-md) var(--ease-aura),
-    transform var(--dur-md) var(--ease-aura);
+  transition: transform var(--dur-md) var(--ease-aura);
 }
 .sequence__beat[data-active] {
-  opacity: 1;
   transform: none;
+}
+/* Beats that are not playing step back in tone, not in opacity: --faint
+   still clears 4.5:1 on the page, so every line stays readable. */
+.sequence__beat h3,
+.sequence__beat p,
+.sequence__step {
+  color: var(--faint);
+  transition: color var(--dur-md) var(--ease-aura);
 }
 .sequence__beat h3 {
   font-size: var(--text-lg);
@@ -1625,8 +1629,16 @@ fieldset.builder-group {
 }
 .sequence__step {
   font-size: var(--text-xs);
-  color: var(--accent);
   padding-top: 3px;
+}
+.sequence__beat[data-active] h3 {
+  color: var(--ink);
+}
+.sequence__beat[data-active] p {
+  color: var(--muted);
+}
+.sequence__beat[data-active] .sequence__step {
+  color: var(--accent);
 }
 .sequence__bar {
   display: flex;
@@ -1731,14 +1743,14 @@ fieldset.builder-group {
   gap: 4px;
   padding-top: var(--space-3);
   border-top: 2px solid var(--line);
-  opacity: 0.4;
-  transition:
-    opacity var(--dur-md) var(--ease-aura),
-    border-color var(--dur-md) var(--ease-aura);
+  transition: border-color var(--dur-md) var(--ease-aura);
   font-size: var(--text-sm);
 }
+/* Off stages step back in tone, not opacity, so they stay legible. */
+.roast__legend-item:not([data-on]) > * {
+  color: var(--faint);
+}
 .roast__legend-item[data-on] {
-  opacity: 1;
   border-top-color: var(--accent);
 }
 
@@ -2113,4 +2125,8 @@ fieldset.builder-group {
     align-items: end;
     gap: var(--space-8);
   }
+}
+
+.origin-panel__fact dd {
+  margin: 0;
 }

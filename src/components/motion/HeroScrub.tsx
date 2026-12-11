@@ -256,8 +256,22 @@ export function HeroScrub({ overlay }: HeroScrubProps) {
 
     /* ── Fetch every compressed frame, nearest first, a few at a time ── */
     let nextFetch = 0;
+    /* Only the frames the opening needs are fetched up front. The rest of the
+       sequence (~4 MB on desktop) waits for the first sign the guest is about
+       to scrub — a scroll, wheel, touch, click or key — so a visit that never
+       scrolls never pays for it, and the first paint is not competing with
+       130 image requests. A reload part-way down the hero fetches it all at
+       once, since the guest is already inside the sequence. */
+    let fetchLimit = want > 0 ? fetchOrder.length : Math.min(PRIME_COUNT, fetchOrder.length);
+    const INTENT = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+    const unlockFetch = () => {
+      if (disposed || fetchLimit >= fetchOrder.length) return;
+      fetchLimit = fetchOrder.length;
+      INTENT.forEach((t) => window.removeEventListener(t, unlockFetch));
+      for (let k = 0; k < FETCH_CONCURRENCY; k++) void fetchNext();
+    };
     const fetchNext = async (): Promise<void> => {
-      while (!disposed && nextFetch < fetchOrder.length) {
+      while (!disposed && nextFetch < fetchLimit) {
         const i = fetchOrder[nextFetch++];
         try {
           const res = await fetch(framePath(seq, i), { signal: aborter.signal });
@@ -276,18 +290,23 @@ export function HeroScrub({ overlay }: HeroScrubProps) {
       if (next === want) return;
       dir = next > want ? 1 : -1;
       want = next;
+      unlockFetch();
       paint();
       pump();
     };
 
     size();
     for (let k = 0; k < FETCH_CONCURRENCY; k++) void fetchNext();
+    if (fetchLimit < fetchOrder.length) {
+      INTENT.forEach((t) => window.addEventListener(t, unlockFetch, { passive: true }));
+    }
 
     const ro = new ResizeObserver(size);
     ro.observe(canvas);
 
     return () => {
       disposed = true;
+      INTENT.forEach((t) => window.removeEventListener(t, unlockFetch));
       clearTimeout(gateTimer);
       aborter.abort();
       ro.disconnect();

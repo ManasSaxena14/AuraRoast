@@ -95,7 +95,7 @@ export function Hero() {
             <button
               className="hero__scroll"
               onClick={() => scrollTo('#after-hero', -80)}
-              aria-label="Skip the sequence and read on"
+              aria-label={`${HERO.scrollHint}: skip the sequence and read on`}
             >
               <span className="hero__scroll-line" aria-hidden="true" />
               {HERO.scrollHint}
