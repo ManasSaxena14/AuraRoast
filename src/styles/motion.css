@@ -21,6 +21,19 @@
       transform: none;
     }
   }
+  /* Small labels slide without fading: a half-faded eyebrow at the fold
+     reads as low-contrast text to audits and to readers alike. */
+  .eyebrow.scroll-rise {
+    animation-name: rise-in-solid;
+  }
+  @keyframes rise-in-solid {
+    from {
+      transform: translateY(24px);
+    }
+    to {
+      transform: none;
+    }
+  }
 
   /* A hairline that draws itself as its section passes through. */
   .scroll-rule {
