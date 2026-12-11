@@ -156,20 +156,20 @@ export function OriginsExperience({
 
               <dl className="origin-panel__facts">
                 <div className="origin-panel__fact">
-                  <strong>Grower</strong>
-                  {o.farmerName}
+                  <dt>Grower</dt>
+                  <dd>{o.farmerName}</dd>
                 </div>
                 <div className="origin-panel__fact">
-                  <strong>Altitude</strong>
-                  {o.altitudeM}m
+                  <dt>Altitude</dt>
+                  <dd>{o.altitudeM}m</dd>
                 </div>
                 <div className="origin-panel__fact">
-                  <strong>Process</strong>
-                  {o.process}
+                  <dt>Process</dt>
+                  <dd>{o.process}</dd>
                 </div>
                 <div className="origin-panel__fact">
-                  <strong>Harvest</strong>
-                  {o.harvest}
+                  <dt>Harvest</dt>
+                  <dd>{o.harvest}</dd>
                 </div>
               </dl>
 
