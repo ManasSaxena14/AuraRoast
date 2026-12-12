@@ -72,7 +72,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var k='aura:wake',t=+sessionStorage.getItem(k)||0,n=Date.now();if(n-t>24e4){sessionStorage.setItem(k,n);fetch('/api/wake',{method:'POST',keepalive:true,priority:'high'}).catch(function(){})}}catch(e){}",
+              "try{var k='aura:wake',n=Date.now(),w=window.__auraWake={at:+sessionStorage.getItem(k)||0};if(n-w.at>24e4){sessionStorage.setItem(k,n);w.p=fetch('/api/wake',{method:'POST',keepalive:true,priority:'high'}).then(function(r){return r.ok?r.json():{}}).then(function(d){return d.awake===true}).catch(function(){return false})}}catch(e){}",
           }}
         />
         {/* Genuinely necessary here: the header plus a pinned hero is a lot to

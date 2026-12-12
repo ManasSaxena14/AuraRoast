@@ -8,6 +8,7 @@ import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { ViewTransitions } from '@/components/motion/ViewTransitions';
 import { NavProgress } from '@/components/motion/NavProgress';
 import { AutoReveal } from '@/components/motion/AutoReveal';
+import { BackendWake } from '@/components/system/BackendWake';
 import type { Drink, Modifier } from '@/domain/types';
 
 /* Neither of these renders anything until the guest asks for it, so neither
@@ -52,6 +53,8 @@ export function AppProviders({
     <MaybeSession enabled={authEnabled}>
       <ToastProvider>
         <ToastBridge />
+        {/* Says "starting up" only when the visitor beats a waking backend. */}
+        <BackendWake />
         {/* Reads the query string, so it needs its own boundary on static pages. */}
         <Suspense fallback={null}>
           <NavProgress />
