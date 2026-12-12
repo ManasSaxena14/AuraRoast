@@ -64,6 +64,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en-IN" className={fontClass} suppressHydrationWarning>
       <body>
+        {/* Wake the backend the instant the page opens — before any app
+            JavaScript has downloaded — so a sleeping serverless function and
+            database are already starting while the visitor reads. Once per
+            tab every four minutes at most; it never blocks or fails the page.
+            Nothing keeps the backend alive when no one is visiting. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var k='aura:wake',t=+sessionStorage.getItem(k)||0,n=Date.now();if(n-t>24e4){sessionStorage.setItem(k,n);fetch('/api/wake',{method:'POST',keepalive:true,priority:'high'}).catch(function(){})}}catch(e){}",
+          }}
+        />
         {/* Genuinely necessary here: the header plus a pinned hero is a lot to
             tab past (§17.3). First focusable element on every page. */}
         <a className="skip-link" href="#main">
